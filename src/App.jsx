@@ -1,0 +1,923 @@
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaTiktok,
+  FaUniversalAccess,
+} from 'react-icons/fa'
+import {
+  FiArrowUpRight,
+  FiBookOpen,
+  FiBriefcase,
+  FiCalendar,
+  FiCheckCircle,
+  FiFileText,
+  FiMail,
+  FiMic,
+  FiPenTool,
+} from 'react-icons/fi'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import editorialHero from './assets/editorial-hero.png'
+import profilePlaceholder from './assets/profile-ricardo.jpg'
+import './App.css'
+
+const legalTopics = [
+  'Derecho administrativo',
+  'Transparencia pública',
+  'Protección de datos',
+  'Accesibilidad',
+  'Derechos fundamentales',
+]
+
+const legalArticles = [
+  {
+    title: 'Accesibilidad y derechos fundamentales',
+    text: 'Reflexiones sobre ciudadanía, ajustes razonables y barreras que todavía limitan el ejercicio pleno de derechos.',
+  },
+  {
+    title: 'Transparencia y confianza pública',
+    text: 'Lecturas sobre acceso a la información, Estado abierto y responsabilidad institucional en la vida democrática.',
+  },
+  {
+    title: 'Protección de datos en servicios públicos',
+    text: 'Notas sobre datos personales, deberes de las entidades públicas y decisiones que afectan a la ciudadanía.',
+  },
+]
+
+const legalFocus = [
+  {
+    title: 'Accesibilidad y discapacidad',
+    text: 'Derechos, ajustes razonables, eliminación de barreras y participación efectiva en servicios, espacios e instituciones.',
+  },
+  {
+    title: 'Transparencia y gestión pública',
+    text: 'Acceso a la información, deber de motivación, rendición de cuentas y relación entre administración y ciudadanía.',
+  },
+  {
+    title: 'Protección de datos',
+    text: 'Tratamiento de información personal, deberes de entidades públicas y privadas, consentimiento y garantías para las personas.',
+  },
+  {
+    title: 'Derechos fundamentales',
+    text: 'Lecturas constitucionales sobre igualdad, dignidad, no discriminación y control del poder público.',
+  },
+]
+
+const legalFormats = [
+  'Asesoría legal independiente',
+  'Artículos y comentarios jurídicos',
+  'Charlas sobre accesibilidad y derechos',
+  'Colaboraciones académicas y editoriales',
+]
+
+const poems = [
+  {
+    title: 'Cuaderno de la intemperie',
+    text: 'Poemas sobre la ciudad, la espera, el cuerpo y las formas discretas de permanecer.',
+  },
+  {
+    title: 'Una silla frente al mar',
+    text: 'Una imagen de contemplación y resistencia frente al horizonte, la memoria y el movimiento.',
+  },
+  {
+    title: 'Los nombres de la casa',
+    text: 'Versos sobre origen, familia y esas palabras domésticas que sostienen una historia personal.',
+  },
+]
+
+const appearances = [
+  'Lecturas y recitales',
+  'Conversaciones sobre poesía',
+  'Charlas sobre derechos y accesibilidad',
+]
+
+const poetryThemes = [
+  'Memoria',
+  'Cuerpo',
+  'Ciudad',
+  'Afectos',
+  'Voz pública',
+]
+
+const poetryMoments = [
+  {
+    label: 'Lectura',
+    title: 'Poemas en voz alta',
+    text: 'Registros de lecturas, recitales y encuentros donde el poema se comparte con otros.',
+  },
+  {
+    label: 'Publicación',
+    title: 'Textos y cuadernos',
+    text: 'Poemas, series y cuadernos reunidos con una lectura atenta a la memoria y la experiencia.',
+  },
+  {
+    label: 'Conversación',
+    title: 'Poesía y vida pública',
+    text: 'Espacios para hablar de palabra, derechos, memoria, accesibilidad y cultura.',
+  },
+]
+
+const contactReasons = [
+  'Consultas profesionales vinculadas a derecho público y accesibilidad.',
+  'Charlas sobre derechos fundamentales, transparencia o inclusión.',
+  'Entrevistas, publicaciones, columnas y colaboraciones editoriales.',
+  'Lecturas poéticas, recitales y actividades culturales.',
+]
+
+const contactChannels = [
+  {
+    icon: <FaInstagram aria-hidden="true" />,
+    label: 'Instagram',
+    text: 'Lecturas, publicaciones y actividad personal.',
+    href: 'https://www.instagram.com/rguerrerocustodio/',
+  },
+  {
+    icon: <FaFacebookF aria-hidden="true" />,
+    label: 'Facebook',
+    text: 'Contacto social y circulación de contenidos.',
+    href: 'https://www.facebook.com/',
+  },
+  {
+    icon: <FaTiktok aria-hidden="true" />,
+    label: 'TikTok',
+    text: 'Videos breves, lecturas y registro audiovisual.',
+    href: 'https://www.tiktok.com/',
+  },
+]
+
+const aboutHighlights = [
+  {
+    label: 'Formación',
+    title: 'Abogado por la PUCP',
+    text: 'Formación jurídica con estudios de posgrado vinculados al derecho constitucional y los derechos humanos.',
+  },
+  {
+    label: 'Trabajo',
+    title: 'Práctica independiente',
+    text: 'Asesoría, escritura jurídica y participación en conversaciones públicas sobre derechos, Estado y ciudadanía.',
+  },
+  {
+    label: 'Escritura',
+    title: 'Poesía y palabra pública',
+    text: 'Una búsqueda literaria conectada con la memoria, el cuerpo, la ciudad y los vínculos humanos.',
+  },
+]
+
+const aboutPrinciples = [
+  'Accesibilidad como condición de ciudadanía.',
+  'Derechos fundamentales explicados con claridad.',
+  'Transparencia y responsabilidad en la vida pública.',
+  'Poesía como una forma de escucha y encuentro.',
+]
+
+const homeFeatures = [
+  {
+    icon: <FiBriefcase aria-hidden="true" />,
+    label: 'Derecho',
+    title: 'Mirada jurídica',
+    text: 'Análisis y opinión sobre Estado, derechos fundamentales, accesibilidad y decisiones públicas que impactan la vida cotidiana.',
+    to: '/derecho',
+  },
+  {
+    icon: <FiBookOpen aria-hidden="true" />,
+    label: 'Poesía',
+    title: 'Obra y lecturas',
+    text: 'Poemas, lecturas y registros de una escritura atenta al cuerpo, la memoria, la ciudad y los afectos.',
+    to: '/poesia',
+  },
+  {
+    icon: <FiMic aria-hidden="true" />,
+    label: 'Encuentros',
+    title: 'Charlas y recitales',
+    text: 'Invitaciones para charlas, entrevistas, publicaciones, conversaciones profesionales y actividades literarias.',
+    to: '/contacto',
+  },
+]
+
+function Layout({ children }) {
+  const { t } = useTranslation()
+
+  return (
+    <>
+      <header className="site-header" aria-label="Navegación principal">
+        <div className="header-shell">
+          <Link className="brand-lockup" to="/" aria-label="Inicio">
+            <span className="brand-mark">RG</span>
+            <span>
+              <strong>Ricardo Guerrero</strong>
+              <small>Derecho, poesía y palabra pública</small>
+            </span>
+          </Link>
+          <div className="header-actions">
+            <nav>
+              <NavLink to="/">Inicio</NavLink>
+              <NavLink to="/sobre-mi">{t('nav.about')}</NavLink>
+              <NavLink to="/derecho">{t('nav.law')}</NavLink>
+              <NavLink to="/poesia">{t('nav.poetry')}</NavLink>
+            </nav>
+            <Link className="talk-button" to="/contacto">
+              Hablemos
+            </Link>
+          </div>
+        </div>
+      </header>
+      {children}
+      <Footer />
+    </>
+  )
+}
+
+function HomePage() {
+  return (
+    <Layout>
+      <main>
+        <section
+          className="dual-hero"
+          aria-label="Entrada principal"
+        >
+          <Link className="facet-panel law-facet" to="/derecho">
+            <span>Derecho</span>
+            <h2>Mirada jurídica</h2>
+            <p>
+              Una práctica legal orientada a derechos fundamentales,
+              accesibilidad, transparencia y relación entre ciudadanía y Estado.
+            </p>
+            <FiArrowUpRight aria-hidden="true" />
+          </Link>
+
+          <div className="dual-hero-center">
+            <p className="eyebrow">Abogado independiente y poeta</p>
+            <h1>Ricardo Guerrero</h1>
+            <figure>
+              <img
+                src={profilePlaceholder}
+                alt="Retrato editorial de Ricardo Guerrero"
+              />
+            </figure>
+            <p className="hero-text">
+              Abogado formado en la PUCP, escribe y reflexiona sobre derechos,
+              vida pública, accesibilidad y poesía.
+            </p>
+            <div className="hero-social" aria-label="Redes sociales">
+              <a href="https://www.instagram.com/rguerrerocustodio/" aria-label="Instagram">
+                <FaInstagram aria-hidden="true" />
+              </a>
+              <a href="https://www.facebook.com/" aria-label="Facebook">
+                <FaFacebookF aria-hidden="true" />
+              </a>
+              <a href="https://www.tiktok.com/" aria-label="TikTok">
+                <FaTiktok aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <Link className="facet-panel poetry-facet" to="/poesia">
+            <span>Poesía</span>
+            <h2>Obra y lecturas</h2>
+            <p>
+              Textos, lecturas y recitales donde la palabra abre espacio para
+              memoria, cuerpo, afectos y encuentro.
+            </p>
+            <FiArrowUpRight aria-hidden="true" />
+          </Link>
+        </section>
+
+        <section className="home-statement">
+          <div className="statement-kicker">
+            <span>Dos oficios</span>
+            <span>Una misma palabra</span>
+          </div>
+          <blockquote>
+            Entre expedientes, poemas y vida pública, Ricardo construye una voz
+            donde el derecho y la poesía dialogan con la dignidad de las personas.
+          </blockquote>
+          <div className="statement-notes" aria-label="Ejes de la web">
+            <p>
+              El derecho aparece como defensa de ciudadanía, accesibilidad y
+              vida pública.
+            </p>
+            <p>
+              La poesía abre un espacio para memoria, cuerpo, afectos y
+              conversación.
+            </p>
+          </div>
+        </section>
+
+        <section className="home-feature-grid" aria-label="Áreas principales">
+          {homeFeatures.map((item) => (
+            <article key={item.title}>
+              {item.icon}
+              <span>{item.label}</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+              <Link to={item.to}>
+                Explorar <FiArrowUpRight aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
+        </section>
+
+        <section className="home-editorial">
+          <div className="home-editorial-copy">
+            <p className="section-label">Sobre el proyecto</p>
+            <h2>Una presencia digital para reunir pensamiento, obra y conversación.</h2>
+            <p>
+              La web reúne su faceta profesional y literaria: artículos sobre
+              derecho y políticas públicas, poemas, lecturas, entrevistas y
+              colaboraciones con instituciones, medios y espacios culturales.
+            </p>
+          </div>
+          <figure>
+            <img
+              src={editorialHero}
+              alt="Libros, cuaderno y pluma sobre un escritorio sobrio"
+            />
+          </figure>
+        </section>
+
+        <section className="home-publications">
+          <div className="section-heading">
+            <p className="section-label">Lecturas recientes</p>
+            <h2>Textos que cruzan derecho, memoria y ciudadanía</h2>
+            <p>
+              Una curaduría de artículos y poemas para mostrar el tono del
+              archivo: textos breves, compartibles y escritos desde una mirada
+              jurídica y humana.
+            </p>
+          </div>
+          <div className="featured-strip">
+            {legalArticles.slice(0, 2).map((article) => (
+              <ContentCard
+                icon={<FiFileText aria-hidden="true" />}
+                key={article.title}
+                label="Derecho"
+                title={article.title}
+                text={article.text}
+              />
+            ))}
+            <ContentCard
+              icon={<FiBookOpen aria-hidden="true" />}
+              label="Poesía"
+              title={poems[0].title}
+              text={poems[0].text}
+            />
+          </div>
+        </section>
+
+        <section className="home-invite">
+          <div>
+            <p className="section-label">Colaboraciones</p>
+            <h2>Charlas, publicaciones, entrevistas y recitales.</h2>
+          </div>
+          <Link className="primary-action" to="/contacto">
+            <FiMail aria-hidden="true" />
+            Contactar
+          </Link>
+        </section>
+      </main>
+    </Layout>
+  )
+}
+
+function AboutPage() {
+  return (
+    <Layout>
+      <main>
+        <section className="about-hero">
+          <div className="about-hero-copy">
+            <p className="eyebrow">Sobre mí</p>
+            <h1>Una trayectoria entre el derecho, la palabra y lo público.</h1>
+            <p>
+              Ricardo Guerrero es abogado independiente y poeta. Su trabajo
+              articula reflexión jurídica, derechos fundamentales, accesibilidad
+              y escritura literaria.
+            </p>
+          </div>
+          <figure>
+            <img
+              src={profilePlaceholder}
+              alt="Retrato de Ricardo Guerrero"
+            />
+          </figure>
+        </section>
+
+        <section className="content-section about-intro">
+          <div className="about-intro-label">
+            <p className="section-label">Biografía</p>
+            <h2>Perfil</h2>
+          </div>
+          <div className="about-copy">
+            <p>
+              Ricardo Guerrero es abogado egresado de la Pontificia Universidad
+              Católica del Perú y cuenta con formación de posgrado vinculada al
+              derecho constitucional y los derechos humanos.
+            </p>
+            <p>
+              Su perfil reúne práctica legal, escritura pública y poesía. Desde
+              esos campos aborda temas como accesibilidad, transparencia,
+              inclusión, ciudadanía y memoria, con una mirada que busca unir
+              precisión técnica y sensibilidad humana.
+            </p>
+            <p>
+              Su biografía se presenta como una continuidad entre formación,
+              experiencia e intereses: una manera de ejercer el derecho y la
+              escritura desde la claridad, la dignidad y el diálogo público.
+            </p>
+          </div>
+        </section>
+
+        <section className="content-section about-highlight-grid">
+          {aboutHighlights.map((item) => (
+            <article key={item.title}>
+              <span>{item.label}</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </section>
+
+        <section className="content-section about-principles">
+          <div>
+            <p className="section-label">Ejes</p>
+            <h2>Temas que atraviesan su trabajo</h2>
+          </div>
+          <ul>
+            {aboutPrinciples.map((item) => (
+              <li key={item}>
+                <FiArrowUpRight aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="content-section about-writing">
+          <div className="about-writing-card">
+            <FiBriefcase aria-hidden="true" />
+            <h2>Derecho</h2>
+            <p>
+              Un espacio para explicar problemas públicos, derechos y decisiones
+              institucionales con lenguaje claro.
+            </p>
+            <Link to="/derecho">
+              Ver mirada jurídica <FiArrowUpRight aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="about-writing-card">
+            <FiPenTool aria-hidden="true" />
+            <h2>Poesía</h2>
+            <p>
+              Una escritura que observa la vida cotidiana, el cuerpo, la memoria
+              y los vínculos que sostienen una voz propia.
+            </p>
+            <Link to="/poesia">
+              Ver obra poética <FiArrowUpRight aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      </main>
+    </Layout>
+  )
+}
+
+function LawPage() {
+  return (
+    <Layout>
+      <main>
+        <section className="law-hero">
+          <div>
+            <p className="eyebrow">Derecho</p>
+            <h1>Derecho público, accesibilidad y ciudadanía.</h1>
+            <p>
+              Una mirada jurídica orientada a derechos fundamentales,
+              transparencia, protección de datos y decisiones públicas que
+              impactan la vida cotidiana.
+            </p>
+            <Link className="primary-action" to="/contacto">
+              <FiMail aria-hidden="true" />
+              Consultar
+            </Link>
+          </div>
+          <aside>
+            <span>Perfil legal</span>
+            <strong>Abogado independiente</strong>
+            <p>
+              Formación PUCP y estudios vinculados al derecho constitucional y
+              los derechos humanos.
+            </p>
+          </aside>
+        </section>
+
+        <section className="content-section law-intro">
+          <article>
+            <FaUniversalAccess aria-hidden="true" />
+            <h2>Accesibilidad como condición de ciudadanía</h2>
+            <p>
+              El enfoque jurídico de Ricardo pone atención en las barreras que
+              impiden participar, informarse, reclamar y ejercer derechos en
+              igualdad de condiciones.
+            </p>
+          </article>
+          <div>
+            <p>
+              Aquí se ordenan los temas que atraviesan su práctica y escritura
+              jurídica: problemas públicos explicados con lenguaje claro, sin
+              perder rigor técnico.
+            </p>
+            <ul className="check-list">
+              {legalFormats.map((item) => (
+                <li key={item}>
+                  <FiCheckCircle aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="content-section law-focus-section">
+          <div className="section-heading">
+            <p className="section-label">Áreas de interés</p>
+            <h2>Temas desde los que lee la vida pública</h2>
+          </div>
+          <div className="law-focus-grid">
+            {legalFocus.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section law-topics-band">
+          <p className="section-label">Líneas</p>
+          <div className="topic-list">
+            {legalTopics.map((topic) => (
+              <span key={topic}>{topic}</span>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section law-articles-section">
+          <div className="section-heading">
+            <p className="section-label">Artículos</p>
+            <h2>Lecturas jurídicas para abrir conversación</h2>
+            <p>
+              Artículos de opinión y análisis sobre instituciones, ciudadanía y
+              derechos, pensados para circular con claridad fuera del lenguaje
+              estrictamente académico.
+            </p>
+          </div>
+          <div className="article-grid">
+            {legalArticles.map((article) => (
+              <ContentCard
+                icon={<FiFileText aria-hidden="true" />}
+                key={article.title}
+                label="Artículo"
+                title={article.title}
+                text={article.text}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section law-contact">
+          <div>
+            <p className="section-label">Colaboración profesional</p>
+            <h2>Consultas, charlas y publicaciones jurídicas.</h2>
+          </div>
+          <p>
+            Para propuestas relacionadas con accesibilidad, derechos,
+            transparencia, protección de datos o reflexión jurídica pública.
+          </p>
+          <Link className="secondary-action" to="/contacto">
+            Escribir a Ricardo <FiArrowUpRight aria-hidden="true" />
+          </Link>
+        </section>
+      </main>
+    </Layout>
+  )
+}
+
+function PoetryPage() {
+  return (
+    <Layout>
+      <main>
+        <section className="poetry-hero">
+          <div className="poetry-hero-copy">
+            <p className="eyebrow">Poesía</p>
+            <h1>Una escritura para memoria, cuerpo y encuentro.</h1>
+            <p>
+              La poesía aparece como una forma de escucha: un lugar donde la
+              experiencia personal se vuelve palabra compartida, lectura pública
+              y conversación.
+            </p>
+          </div>
+          <figure>
+            <img
+              src={editorialHero}
+              alt="Cuaderno abierto y pluma sobre una mesa de trabajo"
+            />
+          </figure>
+        </section>
+
+        <section className="content-section poetry-statement">
+          <div className="poetry-statement-copy">
+            <p className="section-label">La voz</p>
+            <h2>Una poesía atravesada por experiencia, ciudad y escucha.</h2>
+            <p>
+              La obra poética de Ricardo se organiza como un archivo sensible:
+              poemas, lecturas y registros que conectan la vida cotidiana con
+              preguntas sobre memoria, dignidad y presencia.
+            </p>
+          </div>
+          <div className="poetry-statement-panel">
+            <div className="poetry-theme-list">
+              {poetryThemes.map((theme) => (
+                <span key={theme}>{theme}</span>
+              ))}
+            </div>
+            <div className="poetry-mini-notes">
+              <article>
+                <strong>Textos</strong>
+                <p>Poemas y series para leer con calma.</p>
+              </article>
+              <article>
+                <strong>Lecturas</strong>
+                <p>Recitales, entrevistas y voz en vivo.</p>
+              </article>
+              <article>
+                <strong>Archivo</strong>
+                <p>Publicaciones reunidas por fecha y tema.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="content-section poetry-archive">
+          <div className="section-heading">
+            <p className="section-label">Poemas</p>
+            <h2>Archivo poético</h2>
+            <p>
+              Poemas organizados como piezas de un mismo recorrido: títulos,
+              temas y extractos que invitan a entrar en una voz íntima y pública.
+            </p>
+          </div>
+          <div className="poem-list">
+            {poems.map((poem) => (
+              <article key={poem.title}>
+                <span>Poema</span>
+                <h3>{poem.title}</h3>
+                <p>{poem.text}</p>
+                <Link to="/contacto">
+                  Leer poema <FiArrowUpRight aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section poetry-moments">
+          {poetryMoments.map((item) => (
+            <article key={item.title}>
+              <span>{item.label}</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </section>
+
+        <section className="content-section poetry-video-section">
+          <div>
+            <p className="section-label">Audiovisual</p>
+            <h2>Lecturas y recitales</h2>
+          </div>
+          <div>
+            <p>
+              Lecturas en voz alta, entrevistas y registros de recitales donde
+              la poesía sale de la página y se vuelve encuentro.
+            </p>
+            <ul className="plain-list">
+              {appearances.map((item) => (
+                <li key={item}>
+                  <FiMic aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="content-section poetry-contact">
+          <div>
+            <p className="section-label">Invitaciones</p>
+            <h2>Recitales, publicaciones y conversaciones literarias.</h2>
+          </div>
+          <Link className="primary-action" to="/contacto">
+            <FiMail aria-hidden="true" />
+            Invitar a Ricardo
+          </Link>
+        </section>
+      </main>
+    </Layout>
+  )
+}
+
+function ContactPage() {
+  return (
+    <Layout>
+      <main>
+        <section className="contact-hero">
+          <div>
+            <p className="eyebrow">Hablemos</p>
+            <h1>Colaboraciones, consultas, publicaciones y recitales.</h1>
+            <p>
+              Un punto de contacto para coordinar asesorías, charlas,
+              entrevistas, artículos, lecturas y encuentros culturales.
+            </p>
+          </div>
+          <aside>
+            <FiMail aria-hidden="true" />
+            <span>Correo</span>
+            <a className="contact-email" href="mailto:guerrerocustodio.ricardo@gmail.com">
+              <span>guerrerocustodio.ricardo@</span>
+              <span>gmail.com</span>
+            </a>
+          </aside>
+        </section>
+
+        <section className="content-section contact-main">
+          <div className="contact-intent">
+            <p className="section-label">Motivos de contacto</p>
+            <h2>Propuestas claras, desde el derecho o desde la poesía.</h2>
+            <p>
+              Para orientar mejor el primer mensaje, conviene indicar el tema,
+              el tipo de colaboración, fechas tentativas y si se trata de una
+              consulta profesional, una publicación o una actividad cultural.
+            </p>
+            <ul className="check-list">
+              {contactReasons.map((reason) => (
+                <li key={reason}>
+                  <FiCheckCircle aria-hidden="true" />
+                  {reason}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <form className="contact-form" aria-label="Formulario de contacto visual">
+            <div>
+              <label htmlFor="name">Nombre</label>
+              <input id="name" name="name" placeholder="Nombre y apellido" />
+            </div>
+            <div>
+              <label htmlFor="email">Correo</label>
+              <input id="email" name="email" placeholder="correo@ejemplo.com" type="email" />
+            </div>
+            <div>
+              <label htmlFor="reason">Motivo</label>
+              <select id="reason" name="reason" defaultValue="">
+                <option value="" disabled>Elige el motivo</option>
+                <option>Consulta profesional</option>
+                <option>Charla o entrevista</option>
+                <option>Publicación o colaboración</option>
+                <option>Recital o lectura</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="message">Mensaje</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Resume la propuesta, fecha tentativa y contexto"
+                rows="5"
+              />
+            </div>
+            <a className="primary-action" href="mailto:guerrerocustodio.ricardo@gmail.com">
+              <FiMail aria-hidden="true" />
+              Enviar por correo
+            </a>
+          </form>
+        </section>
+
+        <section className="content-section contact-channels">
+          <div className="section-heading">
+            <p className="section-label">Redes</p>
+            <h2>Otros espacios de contacto</h2>
+          </div>
+          <div className="channel-grid">
+            {contactChannels.map((channel) => (
+              <a href={channel.href} key={channel.label}>
+                {channel.icon}
+                <span>{channel.label}</span>
+                <p>{channel.text}</p>
+                <FiArrowUpRight aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section contact-note">
+          <FiCalendar aria-hidden="true" />
+          <p>
+            Para invitaciones con fecha, incluye ciudad, modalidad, público
+            estimado y objetivo del encuentro. Eso ayuda a responder con mayor
+            claridad.
+          </p>
+        </section>
+      </main>
+    </Layout>
+  )
+}
+
+function PageHero({ label, title, text }) {
+  return (
+    <section className="page-hero">
+      <p className="eyebrow">{label}</p>
+      <h1>{title}</h1>
+      <p>{text}</p>
+    </section>
+  )
+}
+
+function InfoBlock({ title, text }) {
+  return (
+    <article>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </article>
+  )
+}
+
+function ContentCard({ icon, label, title, text }) {
+  return (
+    <article className="content-card">
+      {icon}
+      <span>{label}</span>
+      <h3>{title}</h3>
+      <p>{text}</p>
+      <Link to="/contacto">
+        Leer más <FiArrowUpRight aria-hidden="true" />
+      </Link>
+    </article>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div>
+        <Link className="brand" to="/">
+          Ricardo Guerrero
+        </Link>
+        <p>Abogado independiente y poeta.</p>
+      </div>
+      <nav aria-label="Navegación secundaria">
+        <Link to="/sobre-mi">Sobre mí</Link>
+        <Link to="/derecho">Derecho</Link>
+        <Link to="/poesia">Poesía</Link>
+        <Link to="/contacto">Contacto</Link>
+      </nav>
+      <div className="footer-social" aria-label="Redes sociales">
+        <a href="https://www.instagram.com/rguerrerocustodio/" aria-label="Instagram">
+          <FaInstagram aria-hidden="true" />
+        </a>
+        <a href="https://www.facebook.com/" aria-label="Facebook">
+          <FaFacebookF aria-hidden="true" />
+        </a>
+        <a href="https://www.tiktok.com/" aria-label="TikTok">
+          <FaTiktok aria-hidden="true" />
+        </a>
+      </div>
+    </footer>
+  )
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname])
+
+  return null
+}
+
+function App() {
+  return (
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/sobre-mi" element={<AboutPage />} />
+        <Route path="/derecho" element={<LawPage />} />
+        <Route path="/poesia" element={<PoetryPage />} />
+        <Route path="/contacto" element={<ContactPage />} />
+      </Routes>
+    </>
+  )
+}
+
+export default App
