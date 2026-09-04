@@ -105,6 +105,45 @@ const publications = [
   },
 ]
 
+const mediaAppearances = [
+  {
+    type: 'Entrevista',
+    title: 'Accesibilidad, ciudadanía y barreras cotidianas',
+    outlet: 'Conversación pública',
+    date: '2024',
+    format: 'Video',
+    summary:
+      'Una entrevista sobre los retos de accesibilidad en servicios, espacios públicos y participación ciudadana.',
+  },
+  {
+    type: 'Podcast',
+    title: 'Derechos humanos desde la experiencia vivida',
+    outlet: 'Mesa de diálogo',
+    date: '2023',
+    format: 'Audio',
+    summary:
+      'Diálogo sobre discapacidad, igualdad, trato digno y el papel del derecho frente a barreras institucionales.',
+  },
+  {
+    type: 'Nota',
+    title: 'La inclusión también se decide en la gestión pública',
+    outlet: 'Medio digital',
+    date: '2022',
+    format: 'Texto',
+    summary:
+      'Participación en una nota sobre políticas públicas, accesibilidad y decisiones administrativas con impacto real.',
+  },
+  {
+    type: 'Charla',
+    title: 'Poesía, memoria y vida pública',
+    outlet: 'Encuentro cultural',
+    date: '2022',
+    format: 'Registro',
+    summary:
+      'Lectura y conversación sobre la escritura como espacio de memoria, cuerpo, escucha y comunidad.',
+  },
+]
+
 const legalFocus = [
   {
     title: 'Accesibilidad y discapacidad',
@@ -275,6 +314,7 @@ function Layout({ children }) {
               <NavLink to="/sobre-mi">{t('nav.about')}</NavLink>
               <NavLink to="/derecho">{t('nav.law')}</NavLink>
               <NavLink to="/poesia">{t('nav.poetry')}</NavLink>
+              <NavLink to="/medios">Medios</NavLink>
             </nav>
             <Link className="talk-button" to="/contacto">
               Hablemos
@@ -419,6 +459,26 @@ function HomePage() {
               />
             ))}
           </div>
+        </section>
+
+        <section className="content-section home-media-preview">
+          <div className="section-heading">
+            <p className="section-label">Medios</p>
+            <h2>Entrevistas y apariciones públicas</h2>
+            <p>
+              Un registro de conversaciones, notas y participaciones donde
+              Ricardo comparte su mirada sobre accesibilidad, derechos, poesía
+              y vida pública.
+            </p>
+          </div>
+          <div className="media-preview-list">
+            {mediaAppearances.slice(0, 3).map((item) => (
+              <MediaCard key={item.title} item={item} compact />
+            ))}
+          </div>
+          <Link className="secondary-action media-preview-link" to="/medios">
+            Ver archivo de medios <FiArrowUpRight aria-hidden="true" />
+          </Link>
         </section>
 
         <section className="home-invite">
@@ -970,6 +1030,57 @@ function ArticlePage() {
   )
 }
 
+function MediaPage() {
+  return (
+    <Layout>
+      <main>
+        <section className="media-hero">
+          <div>
+            <p className="eyebrow">Medios</p>
+            <h1>Entrevistas, notas y conversaciones públicas.</h1>
+          </div>
+          <p>
+            Este apartado reúne apariciones, entrevistas y registros donde la
+            práctica jurídica y la escritura de Ricardo entran en conversación
+            con medios, instituciones y espacios culturales.
+          </p>
+        </section>
+
+        <section className="content-section media-feature">
+          <article>
+            <span>Destacado</span>
+            <h2>Accesibilidad como tema público, no como excepción.</h2>
+            <p>
+              La participación en medios permite ordenar ideas, responder a
+              coyunturas y acercar discusiones jurídicas a una audiencia más
+              amplia, sin perder la dimensión humana de cada problema.
+            </p>
+          </article>
+          <aside>
+            <FiMic aria-hidden="true" />
+            <p>
+              Entrevistas, podcasts, notas y registros de charlas podrán
+              actualizarse aquí conforme el archivo crezca.
+            </p>
+          </aside>
+        </section>
+
+        <section className="content-section media-archive">
+          <div className="section-heading">
+            <p className="section-label">Archivo</p>
+            <h2>Participaciones recientes</h2>
+          </div>
+          <div className="media-grid">
+            {mediaAppearances.map((item) => (
+              <MediaCard key={item.title} item={item} />
+            ))}
+          </div>
+        </section>
+      </main>
+    </Layout>
+  )
+}
+
 function NotFoundPage() {
   return (
     <Layout>
@@ -998,12 +1109,30 @@ function NotFoundPage() {
               <Link to="/sobre-mi">Sobre mí</Link>
               <Link to="/derecho">Derecho</Link>
               <Link to="/poesia">Poesía</Link>
+              <Link to="/medios">Medios</Link>
               <Link to="/contacto">Contacto</Link>
             </nav>
           </aside>
         </section>
       </main>
     </Layout>
+  )
+}
+
+function MediaCard({ item, compact = false }) {
+  return (
+    <article className={compact ? 'media-card media-card-compact' : 'media-card'}>
+      <div>
+        <span>{item.type}</span>
+        <small>{item.format}</small>
+      </div>
+      <h3>{item.title}</h3>
+      <p>{item.summary}</p>
+      <footer>
+        <strong>{item.outlet}</strong>
+        <time>{item.date}</time>
+      </footer>
+    </article>
   )
 }
 
@@ -1045,6 +1174,7 @@ function Footer() {
         <Link to="/sobre-mi">Sobre mí</Link>
         <Link to="/derecho">Derecho</Link>
         <Link to="/poesia">Poesía</Link>
+        <Link to="/medios">Medios</Link>
         <Link to="/contacto">Contacto</Link>
       </nav>
       <div className="footer-social" aria-label="Redes sociales">
@@ -1081,6 +1211,7 @@ function App() {
         <Route path="/sobre-mi" element={<AboutPage />} />
         <Route path="/derecho" element={<LawPage />} />
         <Route path="/poesia" element={<PoetryPage />} />
+        <Route path="/medios" element={<MediaPage />} />
         <Route path="/publicaciones/:slug" element={<ArticlePage />} />
         <Route path="/contacto" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
