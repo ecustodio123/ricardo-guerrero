@@ -832,6 +832,43 @@ function ContactPage() {
   )
 }
 
+function NotFoundPage() {
+  return (
+    <Layout>
+      <main>
+        <section className="not-found-page">
+          <div className="not-found-copy">
+            <p className="eyebrow">404</p>
+            <h1>Esta página no existe o cambió de lugar.</h1>
+            <p>
+              El archivo de Ricardo está organizado por derecho, poesía,
+              trayectoria y contacto. Puedes volver al inicio o escribirle
+              directamente si buscabas una colaboración específica.
+            </p>
+            <div className="not-found-actions">
+              <Link className="primary-action" to="/">
+                Volver al inicio
+              </Link>
+              <Link className="secondary-action" to="/contacto">
+                Contactar <FiArrowUpRight aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <aside className="not-found-panel" aria-label="Rutas disponibles">
+            <span>Rutas disponibles</span>
+            <nav>
+              <Link to="/sobre-mi">Sobre mí</Link>
+              <Link to="/derecho">Derecho</Link>
+              <Link to="/poesia">Poesía</Link>
+              <Link to="/contacto">Contacto</Link>
+            </nav>
+          </aside>
+        </section>
+      </main>
+    </Layout>
+  )
+}
+
 function PageHero({ label, title, text }) {
   return (
     <section className="page-hero">
@@ -915,6 +952,7 @@ function App() {
         <Route path="/derecho" element={<LawPage />} />
         <Route path="/poesia" element={<PoetryPage />} />
         <Route path="/contacto" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
   )

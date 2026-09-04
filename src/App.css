@@ -1276,6 +1276,72 @@ h3 {
   margin: 0;
 }
 
+.not-found-page {
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(111, 23, 48, 0.08), transparent 44%),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: clamp(36px, 7vw, 108px);
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  min-height: calc(100svh - 82px);
+  padding: clamp(70px, 9vw, 128px) clamp(38px, 9vw, 128px);
+}
+
+.not-found-copy h1 {
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 0.95;
+  margin: 0;
+  max-width: 980px;
+}
+
+.not-found-copy p:not(.eyebrow) {
+  color: var(--text);
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.55;
+  margin: 28px 0 0;
+  max-width: 760px;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.not-found-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 30px;
+}
+
+.not-found-panel > span {
+  color: var(--accent);
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+.not-found-panel nav {
+  display: grid;
+}
+
+.not-found-panel a {
+  border-top: 1px solid var(--border);
+  color: var(--text-h);
+  font-family: var(--heading);
+  font-size: 30px;
+  line-height: 1.08;
+  padding: 18px 0;
+  text-decoration: none;
+}
+
 .split-section {
   display: grid;
   gap: clamp(28px, 5vw, 72px);
@@ -1509,6 +1575,7 @@ h3 {
   .contact-main,
   .channel-grid,
   .contact-note,
+  .not-found-page,
   .split-section,
   .detail-grid,
   .article-grid,
@@ -1617,6 +1684,15 @@ h3 {
 
   .channel-grid a {
     min-height: auto;
+  }
+
+  .not-found-page {
+    min-height: auto;
+    padding: 54px 24px;
+  }
+
+  .not-found-copy h1 {
+    font-size: clamp(42px, 13vw, 62px);
   }
 
   .dual-hero-center {
