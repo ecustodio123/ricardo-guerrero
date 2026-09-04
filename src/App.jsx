@@ -1009,13 +1009,29 @@ function ArticlePage() {
               <FiArrowUpRight aria-hidden="true" />
               Volver a publicaciones
             </Link>
-            <p className="eyebrow">{article.category}</p>
-            <h1>{article.title}</h1>
-            <p>{article.subtitle}</p>
-            <div className="article-meta" aria-label="Datos de publicación">
-              <span>{article.medium}</span>
-              <span>{article.date}</span>
-              <span>{article.readTime}</span>
+
+            <div className="article-magazine-meta" aria-label="Datos de publicación">
+              <div>
+                <span>Categoría</span>
+                <strong>{article.category}</strong>
+              </div>
+              <div>
+                <span>Medio</span>
+                <strong>{article.medium}</strong>
+              </div>
+              <div>
+                <span>Fecha</span>
+                <strong>{article.date}</strong>
+              </div>
+              <div>
+                <span>Lectura</span>
+                <strong>{article.readTime}</strong>
+              </div>
+            </div>
+
+            <div className="article-title-block">
+              <h1>{article.title}</h1>
+              <p>{article.subtitle}</p>
             </div>
           </header>
 

@@ -1387,7 +1387,7 @@ h3 {
 
 .article-hero {
   border-bottom: 1px solid var(--border);
-  padding: clamp(70px, 9vw, 128px) clamp(38px, 9vw, 128px);
+  padding: clamp(56px, 8vw, 104px) clamp(38px, 9vw, 128px);
   text-align: left;
 }
 
@@ -1405,40 +1405,59 @@ h3 {
   transform: rotate(180deg);
 }
 
-.article-hero h1 {
+.article-magazine-meta {
+  border-block: 1px solid var(--border);
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: clamp(34px, 5vw, 62px);
+}
+
+.article-magazine-meta div {
+  min-height: 104px;
+  padding: 22px 24px 20px 0;
+}
+
+.article-magazine-meta div + div {
+  border-left: 1px solid var(--border);
+  padding-left: 24px;
+}
+
+.article-magazine-meta span {
+  color: var(--accent);
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.article-magazine-meta strong {
+  color: var(--text-h);
+  display: block;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.25;
+}
+
+.article-title-block {
+  border-left: 4px solid var(--accent);
+  padding-left: clamp(22px, 4vw, 42px);
+}
+
+.article-title-block h1 {
   font-size: clamp(44px, 5.8vw, 82px);
   line-height: 0.96;
   margin: 0;
   max-width: 900px;
 }
 
-.article-hero p:not(.eyebrow) {
+.article-title-block p {
   color: var(--text);
   font-size: clamp(19px, 2vw, 25px);
   line-height: 1.5;
   margin: 26px 0 0;
   max-width: 760px;
-}
-
-.article-meta {
-  border-top: 1px solid var(--border);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 34px;
-  padding-top: 22px;
-}
-
-.article-meta span {
-  color: var(--text-h);
-  font-size: 14px;
-  font-weight: 900;
-}
-
-.article-meta span + span::before {
-  color: var(--accent);
-  content: '/';
-  margin-right: 12px;
 }
 
 .article-body {
@@ -2073,6 +2092,34 @@ h3 {
 
   .article-hero h1 {
     font-size: clamp(40px, 12vw, 58px);
+  }
+
+  .article-magazine-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 34px;
+  }
+
+  .article-magazine-meta div {
+    min-height: 86px;
+    padding: 16px 14px 16px 0;
+  }
+
+  .article-magazine-meta div + div {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .article-magazine-meta div:nth-child(even) {
+    border-left: 1px solid var(--border);
+    padding-left: 14px;
+  }
+
+  .article-magazine-meta div:nth-child(n + 3) {
+    border-top: 1px solid var(--border);
+  }
+
+  .article-title-block {
+    padding-left: 18px;
   }
 
   .article-body {
