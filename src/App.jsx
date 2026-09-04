@@ -30,18 +30,69 @@ const legalTopics = [
   'Derechos fundamentales',
 ]
 
-const legalArticles = [
+const publications = [
   {
-    title: 'Accesibilidad y derechos fundamentales',
-    text: 'Reflexiones sobre ciudadanía, ajustes razonables y barreras que todavía limitan el ejercicio pleno de derechos.',
+    category: 'Artículo académico',
+    title: 'La discapacidad en emergencia',
+    subtitle: 'Una aproximación a las medidas adoptadas por el Estado peruano frente a la pandemia.',
+    medium: 'IUS ET VERITAS',
+    date: 'Diciembre 2020',
+    href: 'https://revistas.pucp.edu.pe/index.php/iusetveritas/article/download/23072/22066/',
+    text: 'Análisis coescrito sobre discapacidad, pandemia, políticas públicas y obligaciones estatales desde un enfoque de derechos humanos.',
   },
   {
-    title: 'Transparencia y confianza pública',
-    text: 'Lecturas sobre acceso a la información, Estado abierto y responsabilidad institucional en la vida democrática.',
+    category: 'Columna',
+    title: '¿Nos tenemos que poner de moda?',
+    subtitle: 'El círculo vicioso para las personas con discapacidad.',
+    medium: 'Jugo.pe',
+    date: '8 diciembre 2022',
+    href: 'https://jugo.pe/nos-tenemos-que-poner-de-moda/',
+    text: 'Reflexión sobre inclusión, representación y las condiciones que siguen empujando a las personas con discapacidad a explicar lo evidente.',
   },
   {
-    title: 'Protección de datos en servicios públicos',
-    text: 'Notas sobre datos personales, deberes de las entidades públicas y decisiones que afectan a la ciudadanía.',
+    category: 'Columna',
+    title: '¿A quién no vimos en estas elecciones?',
+    subtitle: 'Participación política, accesibilidad y ciudadanía.',
+    medium: 'Jugo.pe',
+    date: '6 octubre 2022',
+    href: 'https://jugo.pe/a-quien-no-vimos-en-estas-elecciones/',
+    text: 'Una lectura sobre campañas, democracia y las ausencias que revelan cómo se piensa la participación de las personas con discapacidad.',
+  },
+  {
+    category: 'Artículo jurídico',
+    title: 'La inconstitucionalidad de los artículos 234 y 326 del Código Civil',
+    subtitle: 'Abriendo caminos en la homosexualidad.',
+    medium: 'Enfoque Derecho',
+    date: '25 octubre 2010',
+    href: 'https://enfoquederecho.com/la-inconstitucionalidad-de-los-articulos-234-y-326-del-codigo-civil-abriendo-caminos-en-la-homosexualidad/',
+    text: 'Texto temprano sobre igualdad, familia y lectura constitucional del Código Civil peruano.',
+  },
+]
+
+const mediaAppearances = [
+  {
+    format: 'Podcast',
+    title: '¿A quién no vimos en estas elecciones?',
+    medium: 'Tu Dosis Diaria',
+    date: '6 octubre 2022',
+    href: 'https://podcastrepublic.net/podcast/1553977394',
+    text: 'Participación vinculada a la columna publicada en Jugo.pe sobre accesibilidad, elecciones y ciudadanía.',
+  },
+  {
+    format: 'Entrevista',
+    title: 'Entrevista Ricardo Guerrero Custodio',
+    medium: 'Imperdibles Culturales',
+    date: 'FIL Lima',
+    href: 'https://www.facebook.com/ImperdiblesCulturales/photos/1272056638253179/',
+    text: 'Registro de conversación en el marco de actividades culturales y editoriales.',
+  },
+  {
+    format: 'Entrevista académica',
+    title: 'Accesibilidad en el transporte público urbano',
+    medium: 'Tesis PUCP',
+    date: '2018',
+    href: 'https://tesis.pucp.edu.pe/bitstreams/adddd1e5-0755-4b55-97d0-d2132ffc5bb1/download',
+    text: 'Entrevista citada como representante de la sociedad civil en una investigación sobre transporte público accesible en Lima.',
   },
 ]
 
@@ -215,6 +266,7 @@ function Layout({ children }) {
               <NavLink to="/sobre-mi">{t('nav.about')}</NavLink>
               <NavLink to="/derecho">{t('nav.law')}</NavLink>
               <NavLink to="/poesia">{t('nav.poetry')}</NavLink>
+              <NavLink to="/medios">Medios</NavLink>
             </nav>
             <Link className="talk-button" to="/contacto">
               Hablemos
@@ -347,22 +399,33 @@ function HomePage() {
             </p>
           </div>
           <div className="featured-strip">
-            {legalArticles.slice(0, 2).map((article) => (
-              <ContentCard
-                icon={<FiFileText aria-hidden="true" />}
-                key={article.title}
-                label="Derecho"
-                title={article.title}
-                text={article.text}
+            {publications.slice(0, 3).map((publication) => (
+              <PublicationCard
+                key={publication.title}
+                publication={publication}
               />
             ))}
-            <ContentCard
-              icon={<FiBookOpen aria-hidden="true" />}
-              label="Poesía"
-              title={poems[0].title}
-              text={poems[0].text}
-            />
           </div>
+        </section>
+
+        <section className="home-media-preview">
+          <div className="section-heading">
+            <p className="section-label">Entrevistas y medios</p>
+            <h2>Conversaciones públicas sobre accesibilidad, cultura y ciudadanía</h2>
+            <p>
+              Apariciones y entrevistas para seguir el trabajo de Ricardo fuera
+              del formato escrito: podcast, prensa cultural y conversaciones
+              académicas.
+            </p>
+          </div>
+          <div className="media-preview-grid">
+            {mediaAppearances.slice(0, 2).map((item) => (
+              <MediaCard item={item} key={item.title} />
+            ))}
+          </div>
+          <Link className="inline-section-link" to="/medios">
+            Ver entrevistas y medios <FiArrowUpRight aria-hidden="true" />
+          </Link>
         </section>
 
         <section className="home-invite">
@@ -565,19 +628,15 @@ function LawPage() {
             <p className="section-label">Artículos</p>
             <h2>Lecturas jurídicas para abrir conversación</h2>
             <p>
-              Artículos de opinión y análisis sobre instituciones, ciudadanía y
-              derechos, pensados para circular con claridad fuera del lenguaje
-              estrictamente académico.
+              Publicaciones con medio, fecha y enlace para leer el texto
+              completo, desde artículos académicos hasta columnas de opinión.
             </p>
           </div>
           <div className="article-grid">
-            {legalArticles.map((article) => (
-              <ContentCard
-                icon={<FiFileText aria-hidden="true" />}
-                key={article.title}
-                label="Artículo"
-                title={article.title}
-                text={article.text}
+            {publications.map((publication) => (
+              <PublicationCard
+                key={publication.title}
+                publication={publication}
               />
             ))}
           </div>
@@ -832,6 +891,66 @@ function ContactPage() {
   )
 }
 
+function MediaPage() {
+  return (
+    <Layout>
+      <main>
+        <section className="media-hero">
+          <div>
+            <p className="eyebrow">Entrevistas y medios</p>
+            <h1>Publicaciones, entrevistas y conversaciones públicas.</h1>
+            <p>
+              Un archivo para reunir lo que Ricardo ha escrito, conversado y
+              compartido en medios, revistas, podcasts y espacios culturales.
+            </p>
+          </div>
+          <aside>
+            <span>Archivo vivo</span>
+            <strong>{publications.length + mediaAppearances.length}</strong>
+            <p>Registros organizados con medio, fecha y enlace externo.</p>
+          </aside>
+        </section>
+
+        <section className="content-section media-section">
+          <div className="section-heading">
+            <p className="section-label">Publicaciones</p>
+            <h2>Textos publicados</h2>
+            <p>
+              Artículos académicos, columnas y textos jurídicos donde aparecen
+              sus temas centrales: accesibilidad, ciudadanía, igualdad y vida
+              pública.
+            </p>
+          </div>
+          <div className="article-grid">
+            {publications.map((publication) => (
+              <PublicationCard
+                key={publication.title}
+                publication={publication}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section className="content-section media-section media-dark-section">
+          <div className="section-heading">
+            <p className="section-label">Medios</p>
+            <h2>Entrevistas y apariciones</h2>
+            <p>
+              Conversaciones donde su trabajo se cruza con accesibilidad,
+              cultura, participación ciudadana y experiencia pública.
+            </p>
+          </div>
+          <div className="media-list">
+            {mediaAppearances.map((item) => (
+              <MediaCard item={item} key={item.title} />
+            ))}
+          </div>
+        </section>
+      </main>
+    </Layout>
+  )
+}
+
 function NotFoundPage() {
   return (
     <Layout>
@@ -860,6 +979,7 @@ function NotFoundPage() {
               <Link to="/sobre-mi">Sobre mí</Link>
               <Link to="/derecho">Derecho</Link>
               <Link to="/poesia">Poesía</Link>
+              <Link to="/medios">Medios</Link>
               <Link to="/contacto">Contacto</Link>
             </nav>
           </aside>
@@ -869,35 +989,50 @@ function NotFoundPage() {
   )
 }
 
-function PageHero({ label, title, text }) {
+function PublicationCard({ publication }) {
   return (
-    <section className="page-hero">
-      <p className="eyebrow">{label}</p>
-      <h1>{title}</h1>
-      <p>{text}</p>
-    </section>
-  )
-}
-
-function InfoBlock({ title, text }) {
-  return (
-    <article>
-      <h2>{title}</h2>
-      <p>{text}</p>
+    <article className="content-card publication-card">
+      <FiFileText aria-hidden="true" />
+      <span>{publication.category}</span>
+      <h3>{publication.title}</h3>
+      <p className="publication-subtitle">{publication.subtitle}</p>
+      <dl>
+        <div>
+          <dt>Medio</dt>
+          <dd>{publication.medium}</dd>
+        </div>
+        <div>
+          <dt>Fecha</dt>
+          <dd>{publication.date}</dd>
+        </div>
+      </dl>
+      <p>{publication.text}</p>
+      <a href={publication.href} target="_blank" rel="noreferrer">
+        Leer completo <FiArrowUpRight aria-hidden="true" />
+      </a>
     </article>
   )
 }
 
-function ContentCard({ icon, label, title, text }) {
+function MediaCard({ item }) {
   return (
-    <article className="content-card">
-      {icon}
-      <span>{label}</span>
-      <h3>{title}</h3>
-      <p>{text}</p>
-      <Link to="/contacto">
-        Leer más <FiArrowUpRight aria-hidden="true" />
-      </Link>
+    <article className="media-card">
+      <span>{item.format}</span>
+      <h3>{item.title}</h3>
+      <p>{item.text}</p>
+      <dl>
+        <div>
+          <dt>Medio</dt>
+          <dd>{item.medium}</dd>
+        </div>
+        <div>
+          <dt>Fecha</dt>
+          <dd>{item.date}</dd>
+        </div>
+      </dl>
+      <a href={item.href} target="_blank" rel="noreferrer">
+        Ver registro <FiArrowUpRight aria-hidden="true" />
+      </a>
     </article>
   )
 }
@@ -915,6 +1050,7 @@ function Footer() {
         <Link to="/sobre-mi">Sobre mí</Link>
         <Link to="/derecho">Derecho</Link>
         <Link to="/poesia">Poesía</Link>
+        <Link to="/medios">Medios</Link>
         <Link to="/contacto">Contacto</Link>
       </nav>
       <div className="footer-social" aria-label="Redes sociales">
@@ -951,6 +1087,7 @@ function App() {
         <Route path="/sobre-mi" element={<AboutPage />} />
         <Route path="/derecho" element={<LawPage />} />
         <Route path="/poesia" element={<PoetryPage />} />
+        <Route path="/medios" element={<MediaPage />} />
         <Route path="/contacto" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
