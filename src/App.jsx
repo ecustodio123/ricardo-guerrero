@@ -105,33 +105,6 @@ const publications = [
   },
 ]
 
-const mediaAppearances = [
-  {
-    format: 'Podcast',
-    title: '¿A quién no vimos en estas elecciones?',
-    medium: 'Tu Dosis Diaria',
-    date: '6 octubre 2022',
-    href: 'https://podcastrepublic.net/podcast/1553977394',
-    text: 'Participación vinculada a la columna publicada en Jugo.pe sobre accesibilidad, elecciones y ciudadanía.',
-  },
-  {
-    format: 'Entrevista',
-    title: 'Entrevista Ricardo Guerrero Custodio',
-    medium: 'Imperdibles Culturales',
-    date: 'FIL Lima',
-    href: 'https://www.facebook.com/ImperdiblesCulturales/photos/1272056638253179/',
-    text: 'Registro de conversación en el marco de actividades culturales y editoriales.',
-  },
-  {
-    format: 'Entrevista académica',
-    title: 'Accesibilidad en el transporte público urbano',
-    medium: 'Tesis PUCP',
-    date: '2018',
-    href: 'https://tesis.pucp.edu.pe/bitstreams/adddd1e5-0755-4b55-97d0-d2132ffc5bb1/download',
-    text: 'Entrevista citada como representante de la sociedad civil en una investigación sobre transporte público accesible en Lima.',
-  },
-]
-
 const legalFocus = [
   {
     title: 'Accesibilidad y discapacidad',
@@ -302,7 +275,6 @@ function Layout({ children }) {
               <NavLink to="/sobre-mi">{t('nav.about')}</NavLink>
               <NavLink to="/derecho">{t('nav.law')}</NavLink>
               <NavLink to="/poesia">{t('nav.poetry')}</NavLink>
-              <NavLink to="/medios">Medios</NavLink>
             </nav>
             <Link className="talk-button" to="/contacto">
               Hablemos
@@ -413,7 +385,7 @@ function HomePage() {
             <p>
               La web reúne su faceta profesional y literaria: artículos sobre
               derecho y políticas públicas, poemas, lecturas, entrevistas y
-              colaboraciones con instituciones, medios y espacios culturales.
+              colaboraciones con instituciones y espacios culturales.
             </p>
           </div>
           <figure>
@@ -427,41 +399,22 @@ function HomePage() {
         <section className="home-publications">
           <div className="section-heading">
             <p className="section-label">Lecturas recientes</p>
-            <h2>Textos que cruzan derecho, memoria y ciudadanía</h2>
+            <h2>Ideas publicadas para leer con calma</h2>
             <p>
-              Una curaduría de artículos y poemas para mostrar el tono del
-              archivo: textos breves, compartibles y escritos desde una mirada
-              jurídica y humana.
+              Artículos y columnas sobre accesibilidad, derechos y ciudadanía,
+              reunidos en un archivo propio para consultar, compartir y seguir
+              ampliando.
             </p>
+            <span className="carousel-hint">Desliza para ver todos los artículos</span>
           </div>
           <div className="featured-strip">
-            {publications.slice(0, 3).map((publication) => (
+            {publications.map((publication) => (
               <PublicationCard
                 key={publication.title}
                 publication={publication}
               />
             ))}
           </div>
-        </section>
-
-        <section className="home-media-preview">
-          <div className="section-heading">
-            <p className="section-label">Entrevistas y medios</p>
-            <h2>Conversaciones públicas sobre accesibilidad, cultura y ciudadanía</h2>
-            <p>
-              Apariciones y entrevistas para seguir el trabajo de Ricardo fuera
-              del formato escrito: podcast, prensa cultural y conversaciones
-              académicas.
-            </p>
-          </div>
-          <div className="media-preview-grid">
-            {mediaAppearances.slice(0, 2).map((item) => (
-              <MediaCard item={item} key={item.title} />
-            ))}
-          </div>
-          <Link className="inline-section-link" to="/medios">
-            Ver entrevistas y medios <FiArrowUpRight aria-hidden="true" />
-          </Link>
         </section>
 
         <section className="home-invite">
@@ -928,66 +881,6 @@ function ContactPage() {
   )
 }
 
-function MediaPage() {
-  return (
-    <Layout>
-      <main>
-        <section className="media-hero">
-          <div>
-            <p className="eyebrow">Entrevistas y medios</p>
-            <h1>Publicaciones, entrevistas y conversaciones públicas.</h1>
-            <p>
-              Un archivo para reunir lo que Ricardo ha escrito, conversado y
-              compartido en medios, revistas, podcasts y espacios culturales.
-            </p>
-          </div>
-          <aside>
-            <span>Archivo vivo</span>
-            <strong>{publications.length + mediaAppearances.length}</strong>
-            <p>Registros organizados con medio, fecha y lectura interna.</p>
-          </aside>
-        </section>
-
-        <section className="content-section media-section">
-          <div className="section-heading">
-            <p className="section-label">Publicaciones</p>
-            <h2>Textos publicados</h2>
-            <p>
-              Artículos académicos, columnas y textos jurídicos donde aparecen
-              sus temas centrales: accesibilidad, ciudadanía, igualdad y vida
-              pública.
-            </p>
-          </div>
-          <div className="article-grid">
-            {publications.map((publication) => (
-              <PublicationCard
-                key={publication.title}
-                publication={publication}
-              />
-            ))}
-          </div>
-        </section>
-
-        <section className="content-section media-section media-dark-section">
-          <div className="section-heading">
-            <p className="section-label">Medios</p>
-            <h2>Entrevistas y apariciones</h2>
-            <p>
-              Conversaciones donde su trabajo se cruza con accesibilidad,
-              cultura, participación ciudadana y experiencia pública.
-            </p>
-          </div>
-          <div className="media-list">
-            {mediaAppearances.map((item) => (
-              <MediaCard item={item} key={item.title} />
-            ))}
-          </div>
-        </section>
-      </main>
-    </Layout>
-  )
-}
-
 function ArticlePage() {
   const { slug } = useParams()
   const article = publications.find((publication) => publication.slug === slug)
@@ -1005,9 +898,9 @@ function ArticlePage() {
       <main>
         <article className="article-page">
           <header className="article-hero">
-            <Link className="article-back-link" to="/medios">
+            <Link className="article-back-link" to="/derecho">
               <FiArrowUpRight aria-hidden="true" />
-              Volver a publicaciones
+              Volver a artículos
             </Link>
 
             <div className="article-magazine-meta" aria-label="Datos de publicación">
@@ -1101,7 +994,6 @@ function NotFoundPage() {
               <Link to="/sobre-mi">Sobre mí</Link>
               <Link to="/derecho">Derecho</Link>
               <Link to="/poesia">Poesía</Link>
-              <Link to="/medios">Medios</Link>
               <Link to="/contacto">Contacto</Link>
             </nav>
           </aside>
@@ -1136,29 +1028,6 @@ function PublicationCard({ publication }) {
   )
 }
 
-function MediaCard({ item }) {
-  return (
-    <article className="media-card">
-      <span>{item.format}</span>
-      <h3>{item.title}</h3>
-      <p>{item.text}</p>
-      <dl>
-        <div>
-          <dt>Medio</dt>
-          <dd>{item.medium}</dd>
-        </div>
-        <div>
-          <dt>Fecha</dt>
-          <dd>{item.date}</dd>
-        </div>
-      </dl>
-      <a href={item.href} target="_blank" rel="noreferrer">
-        Ver registro <FiArrowUpRight aria-hidden="true" />
-      </a>
-    </article>
-  )
-}
-
 function Footer() {
   return (
     <footer className="site-footer">
@@ -1172,7 +1041,6 @@ function Footer() {
         <Link to="/sobre-mi">Sobre mí</Link>
         <Link to="/derecho">Derecho</Link>
         <Link to="/poesia">Poesía</Link>
-        <Link to="/medios">Medios</Link>
         <Link to="/contacto">Contacto</Link>
       </nav>
       <div className="footer-social" aria-label="Redes sociales">
@@ -1209,7 +1077,6 @@ function App() {
         <Route path="/sobre-mi" element={<AboutPage />} />
         <Route path="/derecho" element={<LawPage />} />
         <Route path="/poesia" element={<PoetryPage />} />
-        <Route path="/medios" element={<MediaPage />} />
         <Route path="/publicaciones/:slug" element={<ArticlePage />} />
         <Route path="/contacto" element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
