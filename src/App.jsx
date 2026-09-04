@@ -296,28 +296,17 @@ function HomePage() {
           className="dual-hero"
           aria-label="Entrada principal"
         >
-          <Link className="facet-panel law-facet" to="/derecho">
-            <span>Derecho</span>
-            <h2>Mirada jurídica</h2>
-            <p>
-              Una práctica legal orientada a derechos fundamentales,
-              accesibilidad, transparencia y relación entre ciudadanía y Estado.
-            </p>
-            <FiArrowUpRight aria-hidden="true" />
-          </Link>
-
           <div className="dual-hero-center">
-            <p className="eyebrow">Abogado independiente y poeta</p>
-            <h1>Ricardo Guerrero</h1>
+            <h1>Ricardo Guerrero Custodio</h1>
             <figure>
               <img
                 src={profilePlaceholder}
-                alt="Retrato editorial de Ricardo Guerrero"
+                alt="Retrato editorial de Ricardo Guerrero Custodio"
               />
             </figure>
             <p className="hero-text">
-              Abogado formado en la PUCP, escribe y reflexiona sobre derechos,
-              vida pública, accesibilidad y poesía.
+              Una web personal para reunir trayectoria jurídica, artículos,
+              poemas, publicaciones y lecturas.
             </p>
             <div className="hero-social" aria-label="Redes sociales">
               <a href="https://www.instagram.com/rguerrerocustodio/" aria-label="Instagram">
@@ -332,15 +321,27 @@ function HomePage() {
             </div>
           </div>
 
-          <Link className="facet-panel poetry-facet" to="/poesia">
-            <span>Poesía</span>
-            <h2>Obra y lecturas</h2>
-            <p>
-              Textos, lecturas y recitales donde la palabra abre espacio para
-              memoria, cuerpo, afectos y encuentro.
-            </p>
-            <FiArrowUpRight aria-hidden="true" />
-          </Link>
+          <div className="hero-choice-grid">
+            <Link className="facet-panel law-facet" to="/derecho">
+              <span>Derecho</span>
+              <h2>Trayectoria, práctica y artículos jurídicos</h2>
+              <p>
+                Perfil profesional, áreas de trabajo y publicaciones sobre
+                accesibilidad, transparencia, datos y ciudadanía.
+              </p>
+              <FiArrowUpRight aria-hidden="true" />
+            </Link>
+
+            <Link className="facet-panel poetry-facet" to="/poesia">
+              <span>Poesía</span>
+              <h2>Poemas, publicaciones y lecturas</h2>
+              <p>
+                Obra poética, registros de lectura y textos donde la palabra
+                explora memoria, cuerpo, ciudad y encuentro.
+              </p>
+              <FiArrowUpRight aria-hidden="true" />
+            </Link>
+          </div>
         </section>
 
         <section className="home-statement">
@@ -405,7 +406,7 @@ function HomePage() {
               reunidos en un archivo propio para consultar, compartir y seguir
               ampliando.
             </p>
-            <span className="carousel-hint">Desliza para ver todos los artículos</span>
+            {/* <span className="carousel-hint">Desliza para ver todos los artículos</span> */}
           </div>
           <div className="featured-strip">
             {publications.map((publication) => (

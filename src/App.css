@@ -114,21 +114,25 @@ h3 {
 
 .dual-hero {
   background:
-    linear-gradient(90deg, rgba(111, 23, 48, 0.05), transparent 24%, transparent 76%, rgba(38, 52, 46, 0.06)),
+    linear-gradient(180deg, rgba(111, 23, 48, 0.05), transparent 48%, rgba(38, 52, 46, 0.05)),
     var(--bg);
   border-bottom: 1px solid var(--border);
   display: grid;
-  grid-template-columns: minmax(260px, 0.72fr) minmax(420px, 1fr) minmax(260px, 0.72fr);
-  min-height: clamp(620px, calc(78svh - 82px), 760px);
+  gap: clamp(34px, 5vw, 62px);
+  grid-template-columns: 1fr;
+  padding: clamp(50px, 7vw, 92px) clamp(24px, 7vw, 96px) clamp(34px, 5vw, 62px);
 }
 
 .facet-panel {
+  background: rgba(255, 250, 241, 0.66);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   color: var(--text-h);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  min-height: clamp(620px, calc(78svh - 82px), 760px);
-  padding: clamp(28px, 4vw, 54px);
+  justify-content: space-between;
+  min-height: clamp(260px, 27vw, 340px);
+  padding: clamp(28px, 4vw, 46px);
   position: relative;
   text-align: left;
   text-decoration: none;
@@ -139,28 +143,26 @@ h3 {
 
 .facet-panel::before {
   content: '';
-  inset: clamp(18px, 3vw, 38px);
+  inset: clamp(14px, 2vw, 24px);
   opacity: 0.8;
   pointer-events: none;
   position: absolute;
 }
 
 .law-facet {
-  border-right: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
 }
 
 .law-facet::before {
-  border-left: 4px solid var(--accent);
   border-top: 1px solid var(--border);
 }
 
 .poetry-facet {
-  border-left: 1px solid var(--border);
+  border-left: 4px solid #26342e;
 }
 
 .poetry-facet::before {
   border-bottom: 1px solid var(--border);
-  border-right: 4px solid #26342e;
 }
 
 .facet-panel:hover,
@@ -178,10 +180,10 @@ h3 {
 }
 
 .facet-panel h2 {
-  font-size: clamp(32px, 3.4vw, 58px);
+  font-size: clamp(30px, 3vw, 48px);
   line-height: 1;
   margin: 18px 0 16px;
-  max-width: 360px;
+  max-width: 620px;
   position: relative;
 }
 
@@ -190,7 +192,7 @@ h3 {
   font-size: 17px;
   line-height: 1.55;
   margin: 0;
-  max-width: 340px;
+  max-width: 540px;
   position: relative;
 }
 
@@ -207,29 +209,29 @@ h3 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: clamp(620px, calc(78svh - 82px), 760px);
-  padding: clamp(30px, 4vw, 58px) clamp(22px, 3vw, 40px);
+  margin: 0 auto;
+  max-width: 980px;
   text-align: center;
 }
 
 .dual-hero-center h1 {
   color: var(--text-h);
   font-family: var(--heading);
-  font-size: clamp(52px, 6vw, 88px);
-  line-height: 0.92;
+  font-size: clamp(56px, 8vw, 124px);
+  line-height: 0.88;
   margin: 0;
-  max-width: 680px;
+  max-width: 980px;
 }
 
 .dual-hero-center figure {
   aspect-ratio: 4 / 5;
   border: 1px solid var(--border);
   border-radius: 50% 50% 8px 8px;
-  margin: clamp(20px, 3vw, 34px) 0 0;
-  max-width: 300px;
+  margin: clamp(22px, 3vw, 34px) 0 0;
+  max-width: 280px;
   overflow: hidden;
   position: relative;
-  width: min(64%, 300px);
+  width: min(54%, 280px);
 }
 
 .dual-hero-center figure::after {
@@ -251,7 +253,16 @@ h3 {
   font-size: clamp(17px, 1.35vw, 20px);
   line-height: 1.45;
   margin: 22px auto 0;
-  max-width: 500px;
+  max-width: 560px;
+}
+
+.hero-choice-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 auto;
+  max-width: 1180px;
+  width: 100%;
 }
 
 .home-hero-links {
@@ -1814,6 +1825,7 @@ h3 {
   .home-editorial,
   .home-statement,
   .dual-hero,
+  .hero-choice-grid,
   .about-hero,
   .about-intro,
   .about-highlight-grid,
@@ -1852,6 +1864,7 @@ h3 {
 
   .dual-hero {
     min-height: auto;
+    padding: 38px 18px 26px;
   }
 
   .about-hero {
@@ -2023,29 +2036,11 @@ h3 {
 
   .dual-hero-center {
     min-height: auto;
-    order: 1;
-    padding-bottom: 28px;
-    padding-top: 36px;
-  }
-
-  .law-facet {
-    order: 2;
-  }
-
-  .poetry-facet {
-    order: 3;
-  }
-
-  .facet-panel,
-  .dual-hero-center {
-    border-left: 0;
-    border-right: 0;
   }
 
   .facet-panel {
-    border-top: 1px solid var(--border);
     min-height: auto;
-    padding: 28px 24px;
+    padding: 28px 22px;
   }
 
   .facet-panel::before {
@@ -2059,7 +2054,7 @@ h3 {
   }
 
   .dual-hero-center h1 {
-    font-size: clamp(48px, 15vw, 64px);
+    font-size: clamp(54px, 17vw, 74px);
   }
 
   .dual-hero-center .hero-text {
