@@ -303,7 +303,7 @@ function HomePage() {
                 Derecho, poesía y palabra pública reunidos en un archivo
                 personal de trayectoria, artículos, poemas y lecturas.
               </p>
-              <div className="hero-social" aria-label="Redes sociales">
+              {/* <div className="hero-social" aria-label="Redes sociales">
                 <a href="https://www.instagram.com/rguerrerocustodio/" aria-label="Instagram">
                   <FaInstagram aria-hidden="true" />
                 </a>
@@ -313,7 +313,7 @@ function HomePage() {
                 <a href="https://www.tiktok.com/" aria-label="TikTok">
                   <FaTiktok aria-hidden="true" />
                 </a>
-              </div>
+              </div> */}
             </div>
 
             <figure>
