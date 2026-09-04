@@ -1005,26 +1005,18 @@ function ArticlePage() {
       <main>
         <article className="article-page">
           <header className="article-hero">
-            <div className="article-hero-copy">
-              <Link className="article-back-link" to="/medios">
-                <FiArrowUpRight aria-hidden="true" />
-                Volver a publicaciones
-              </Link>
-              <p className="eyebrow">{article.category}</p>
-              <h1>{article.title}</h1>
-              <p>{article.subtitle}</p>
-              <div className="article-meta" aria-label="Datos de publicación">
-                <span>{article.medium}</span>
-                <span>{article.date}</span>
-                <span>{article.readTime}</span>
-              </div>
+            <Link className="article-back-link" to="/medios">
+              <FiArrowUpRight aria-hidden="true" />
+              Volver a publicaciones
+            </Link>
+            <p className="eyebrow">{article.category}</p>
+            <h1>{article.title}</h1>
+            <p>{article.subtitle}</p>
+            <div className="article-meta" aria-label="Datos de publicación">
+              <span>{article.medium}</span>
+              <span>{article.date}</span>
+              <span>{article.readTime}</span>
             </div>
-            <figure>
-              <img
-                src={editorialHero}
-                alt="Escritorio editorial con cuaderno, libros y pluma"
-              />
-            </figure>
           </header>
 
           <section className="article-body">
@@ -1045,15 +1037,17 @@ function ArticlePage() {
 
           <section className="content-section related-articles">
             <div className="section-heading">
-              <p className="section-label">También puede interesarte</p>
-              <h2>Más textos del archivo</h2>
+              <p className="section-label">Más lecturas</p>
+              <h2>También puede interesarte</h2>
             </div>
-            <div className="media-preview-grid">
+            <div className="related-list">
               {relatedArticles.map((publication) => (
-                <PublicationCard
-                  key={publication.title}
-                  publication={publication}
-                />
+                <Link key={publication.title} to={`/publicaciones/${publication.slug}`}>
+                  <span>{publication.category}</span>
+                  <strong>{publication.title}</strong>
+                  <small>{publication.medium} · {publication.date}</small>
+                  <FiArrowUpRight aria-hidden="true" />
+                </Link>
               ))}
             </div>
           </section>
