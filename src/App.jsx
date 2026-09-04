@@ -297,28 +297,31 @@ function HomePage() {
           aria-label="Entrada principal"
         >
           <div className="dual-hero-center">
-            <h1>Ricardo Guerrero Custodio</h1>
+            <div className="hero-name-block">
+              <h1>Ricardo Guerrero Custodio</h1>
+              <p className="hero-text">
+                Derecho, poesía y palabra pública reunidos en un archivo
+                personal de trayectoria, artículos, poemas y lecturas.
+              </p>
+              <div className="hero-social" aria-label="Redes sociales">
+                <a href="https://www.instagram.com/rguerrerocustodio/" aria-label="Instagram">
+                  <FaInstagram aria-hidden="true" />
+                </a>
+                <a href="https://www.facebook.com/" aria-label="Facebook">
+                  <FaFacebookF aria-hidden="true" />
+                </a>
+                <a href="https://www.tiktok.com/" aria-label="TikTok">
+                  <FaTiktok aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
             <figure>
               <img
                 src={profilePlaceholder}
                 alt="Retrato editorial de Ricardo Guerrero Custodio"
               />
             </figure>
-            <p className="hero-text">
-              Una web personal para reunir trayectoria jurídica, artículos,
-              poemas, publicaciones y lecturas.
-            </p>
-            <div className="hero-social" aria-label="Redes sociales">
-              <a href="https://www.instagram.com/rguerrerocustodio/" aria-label="Instagram">
-                <FaInstagram aria-hidden="true" />
-              </a>
-              <a href="https://www.facebook.com/" aria-label="Facebook">
-                <FaFacebookF aria-hidden="true" />
-              </a>
-              <a href="https://www.tiktok.com/" aria-label="TikTok">
-                <FaTiktok aria-hidden="true" />
-              </a>
-            </div>
           </div>
 
           <div className="hero-choice-grid">
