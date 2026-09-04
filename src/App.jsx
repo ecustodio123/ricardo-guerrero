@@ -452,13 +452,16 @@ function HomePage() {
             {/* <span className="carousel-hint">Desliza para ver todos los artículos</span> */}
           </div>
           <div className="featured-strip">
-            {publications.map((publication) => (
+            {publications.slice(0, 3).map((publication) => (
               <PublicationCard
                 key={publication.title}
                 publication={publication}
               />
             ))}
           </div>
+          <Link className="secondary-action publications-more-link" to="/derecho">
+            Ver más lecturas <FiArrowUpRight aria-hidden="true" />
+          </Link>
         </section>
 
         <section className="content-section home-media-preview">
@@ -472,7 +475,7 @@ function HomePage() {
             </p>
           </div>
           <div className="media-preview-list">
-            {mediaAppearances.slice(0, 3).map((item) => (
+            {mediaAppearances.map((item) => (
               <MediaCard key={item.title} item={item} compact />
             ))}
           </div>

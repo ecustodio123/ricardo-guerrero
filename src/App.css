@@ -530,6 +530,10 @@ h3 {
   scroll-snap-align: start;
 }
 
+.publications-more-link {
+  margin-top: 24px;
+}
+
 .carousel-hint {
   color: var(--accent);
   display: inline-block;
