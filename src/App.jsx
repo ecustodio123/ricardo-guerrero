@@ -179,7 +179,19 @@ function PublicationMeta({ publication }) {
   )
 }
 
-function PublicationCard({ publication, base = '/publicaciones', Heading = 'h3' }) {
+function PublicationSourceLink({ publication, className = 'text-action' }) {
+  return (
+    <a
+      className={className}
+      href={publication.sourceHref}
+      aria-label={`Leer original de ${publication.title} en ${publication.medium}`}
+    >
+      Leer original <FiArrowUpRight aria-hidden="true" />
+    </a>
+  )
+}
+
+function PublicationCard({ publication, base = '/publicaciones', Heading = 'h3', showSource }) {
   const action = publication.body ? 'Leer texto' : 'Leer reseña'
 
   return (
@@ -190,18 +202,27 @@ function PublicationCard({ publication, base = '/publicaciones', Heading = 'h3' 
         {publication.subtitle && <span className="publication-subtitle">{publication.subtitle}</span>}
       </Heading>
       <p>{publication.summary}</p>
-      <ActionLink to={`${base}/${publication.slug}`} label={`${action} de ${publication.title}`}>
-        {action}
-      </ActionLink>
+      <div className="actions publication-actions">
+        {showSource && publication.sourceHref && <PublicationSourceLink publication={publication} />}
+        <ActionLink to={`${base}/${publication.slug}`} label={`${action} de ${publication.title}`}>
+          {action}
+        </ActionLink>
+      </div>
     </article>
   )
 }
 
-function PublicationList({ entries, base, Heading }) {
+function PublicationList({ entries, base, Heading, showSource }) {
   return (
     <div className="publication-list">
       {entries.map((publication) => (
-        <PublicationCard key={publication.slug} publication={publication} base={base} Heading={Heading} />
+        <PublicationCard
+          key={publication.slug}
+          publication={publication}
+          base={base}
+          Heading={Heading}
+          showSource={showSource}
+        />
       ))}
     </div>
   )
@@ -279,7 +300,6 @@ function HomePage() {
           <ActionLink to="/reflexiones">Explorar reflexiones</ActionLink>
         </div>
         <div>
-          <p className="eyebrow">Literatura</p>
           <h2>La palabra también como literatura</h2>
           <p>{literatureIntro}</p>
           <ActionLink to="/poesia">Explorar literatura</ActionLink>
@@ -371,7 +391,7 @@ function LawPage() {
         </div>
         <PublicationList entries={selectedPublications.slice(0, 2)} />
       </section>
-      <ContactBlock action="Conversar sobre una consulta o colaboración" />
+      <ContactBlock action="Consultar o colaborar" />
     </>
   )
 }
@@ -380,11 +400,11 @@ function PublicationsPage() {
   return (
     <>
       <PageHeading title="Publicaciones">
-        Artículos académicos y jurídicos y columnas publicadas en otros medios. Cada reseña
-        reúne los datos de la publicación y un enlace al texto original.
+        Artículos académicos y jurídicos y columnas publicadas en otros medios. Puedes abrir
+        el texto original en su medio o consultar la reseña editorial.
       </PageHeading>
       <div className="shell section section-divider archive-list">
-        <PublicationList entries={publications} Heading="h2" />
+        <PublicationList entries={publications} Heading="h2" showSource />
       </div>
     </>
   )
@@ -394,10 +414,15 @@ function ReflectionsPage() {
   return (
     <>
       <PageHeading title="Reflexiones">{reflectionsIntro}</PageHeading>
-      {reflections.length > 0 && (
+      {reflections.length > 0 ? (
         <div className="shell section section-divider archive-list">
           <PublicationList entries={reflections} base="/reflexiones" Heading="h2" />
         </div>
+      ) : (
+        <section className="shell section section-divider">
+          <h2>Columnas para seguir leyendo</h2>
+          <PublicationList entries={publications.filter(({ category }) => category === 'Columna')} />
+        </section>
       )}
     </>
   )
@@ -410,6 +435,8 @@ function PoetryPage() {
       <section className="shell section section-divider prose">
         <h2>Poesía y lecturas</h2>
         <p>Aún no hay poemas ni registros de lectura disponibles en este espacio.</p>
+        <p>Mientras tanto, puedes leer las columnas de opinión de Ricardo en su archivo editorial.</p>
+        <ActionLink to="/publicaciones">Ver publicaciones</ActionLink>
       </section>
     </>
   )
@@ -458,16 +485,12 @@ function ArticlePage({ entries = publications, base = '/publicaciones', label = 
         <h1>{article.title}</h1>
         {article.subtitle && <p className="article-subtitle">{article.subtitle}</p>}
         {article.authors && <p className="byline">{article.authors}</p>}
+        {article.sourceHref && <PublicationSourceLink publication={article} className="button primary-action" />}
       </header>
       <section className="shell section section-divider article-section">
         <div className="prose">
           {!article.body && <h2>Reseña editorial</h2>}
           {(article.body ?? [article.summary]).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          {article.sourceHref && (
-            <a className="button primary-action" href={article.sourceHref}>
-              Leer en la fuente original <FiArrowUpRight aria-hidden="true" />
-            </a>
-          )}
           <ul className="article-tags" aria-label="Temas">
             {article.tags.map((tag) => <li className="tag" key={tag}>{tag}</li>)}
           </ul>

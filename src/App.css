@@ -267,19 +267,14 @@ main:focus { outline: none; }
   font-size: .82rem;
 }
 
-.tag, .eyebrow {
-  color: var(--color-navy);
-  font-size: .73rem;
-  font-weight: 700;
-  letter-spacing: .075em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
 .tag {
   display: inline-block;
   border: 1px solid var(--color-line);
-  padding: 4px 7px;
+  padding: 4px 8px;
+  color: var(--color-navy);
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .publication-card h2, .publication-card h3 {
@@ -301,7 +296,7 @@ main:focus { outline: none; }
   color: var(--color-muted);
 }
 
-.publication-card .text-action { margin-top: auto; }
+.publication-actions { margin-top: auto; gap: 0 16px; }
 
 .editorial-pair {
   display: grid;
@@ -316,7 +311,6 @@ main:focus { outline: none; }
 }
 
 .editorial-pair h2 + p, .contact-band h2 + p { margin-top: 12px; }
-.editorial-pair .eyebrow { margin-bottom: 9px; }
 
 .contact-band {
   border-top: 2px solid var(--color-champagne);
@@ -347,12 +341,15 @@ section.prose > p { max-width: 70ch; }
 }
 
 .archive-list .publication-card p { max-width: 55ch; }
-.article-hero h1 { max-width: 21ch; }
-.article-hero .back-link { margin-bottom: 22px; }
-.article-hero .publication-meta { margin-bottom: 14px; }
+.article-hero { padding-block: clamp(24px, 4vw, 56px) 28px; }
+.article-hero h1 { max-width: 21ch; text-wrap: balance; }
+.article-hero .back-link { margin-bottom: 12px; }
+.article-hero .publication-meta { margin-bottom: 12px; }
+.article-hero > p { margin-top: 10px; }
 .article-hero .article-subtitle { color: var(--color-navy); }
 .article-hero .byline { font-size: .95rem; font-weight: 600; }
-.article-section .button { margin-top: 23px; }
+.article-hero .button { margin-top: 16px; }
+.article-section { padding-block: clamp(24px, 4vw, 56px); }
 
 .article-tags {
   display: flex;
@@ -433,6 +430,7 @@ section.prose > p { max-width: 70ch; }
 
 @media (max-width: 680px) {
   .site-header .brand { font-size: 1rem; }
+  .article-hero h1 { font-size: clamp(1.67rem, 8.9vw, 3rem); }
 
   .home-hero, .split-section, .about-profile, .editorial-pair {
     grid-template-columns: minmax(0, 1fr);
