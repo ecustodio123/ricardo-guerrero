@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
+import { FaWhatsapp } from 'react-icons/fa'
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiMail, FiMenu, FiX } from 'react-icons/fi'
+import {
+  LuBookOpen,
+  LuFileSearch,
+  LuFileText,
+  LuLandmark,
+  LuPersonStanding,
+  LuShieldCheck,
+  LuUsers,
+} from 'react-icons/lu'
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import monogramIvory from './assets/brand/rgc-monogram-ivory.svg?no-inline'
 import monogramNavy from './assets/brand/rgc-monogram-navy.svg?no-inline'
 import portrait from './assets/profile-ricardo.jpg'
 import { publications, reflections, reflectionsIntro, selectedPublications } from './content/editorial.js'
-import { email, instagram, legalFocus, name, workThemes } from './content/profile.js'
+import { email, instagram, legalFocus, name, whatsapp, workThemes } from './content/profile.js'
 import './App.css'
 
 const navigation = [
@@ -16,6 +26,20 @@ const navigation = [
   ['/reflexiones', 'Reflexiones'],
   ['/poesia', 'Literatura'],
 ]
+
+const workThemeIcons = {
+  Derecho: LuFileText,
+  'Gestión pública': LuLandmark,
+  Ciudadanía: LuUsers,
+  Inclusión: LuPersonStanding,
+}
+
+const legalFocusIcons = {
+  'Accesibilidad y discapacidad': LuPersonStanding,
+  'Transparencia pública': LuFileSearch,
+  'Protección de datos': LuShieldCheck,
+  'Derechos fundamentales': LuBookOpen,
+}
 
 const literatureIntro =
   'Un espacio para la poesía y la escritura literaria, donde la palabra da forma a la memoria, los afectos y la experiencia cotidiana.'
@@ -156,16 +180,30 @@ function Portrait({ priority = false }) {
   )
 }
 
-function TopicList({ topics }) {
+function TopicList({ topics, className = 'topic-list', icons }) {
   return (
-    <ul className="topic-list">
-      {topics.map(({ title, text }) => (
-        <li key={title}>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </li>
-      ))}
+    <ul className={className}>
+      {topics.map(({ title, text }) => {
+        const Icon = icons?.[title]
+
+        return (
+          <li key={title}>
+            {Icon && <Icon aria-hidden="true" focusable="false" />}
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        )
+      })}
     </ul>
+  )
+}
+
+function TopicCardSection({ id, title, topics, icons }) {
+  return (
+    <section className="shell section section-divider topic-card-section" aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      <TopicList topics={topics} className="topic-cards" icons={icons} />
+    </section>
   )
 }
 
@@ -191,9 +229,7 @@ function PublicationSourceLink({ publication, className = 'text-action' }) {
   )
 }
 
-function PublicationCard({ publication, base = '/publicaciones', Heading = 'h3', showSource }) {
-  const action = publication.body ? 'Leer texto' : 'Leer reseña'
-
+function PublicationCard({ publication, base = '/publicaciones', Heading = 'h3' }) {
   return (
     <article className="publication-card">
       <PublicationMeta publication={publication} />
@@ -202,17 +238,18 @@ function PublicationCard({ publication, base = '/publicaciones', Heading = 'h3',
         {publication.subtitle && <span className="publication-subtitle">{publication.subtitle}</span>}
       </Heading>
       <p>{publication.summary}</p>
-      <div className="actions publication-actions">
-        {showSource && publication.sourceHref && <PublicationSourceLink publication={publication} />}
-        <ActionLink to={`${base}/${publication.slug}`} label={`${action} de ${publication.title}`}>
-          {action}
+      {publication.sourceHref ? (
+        <PublicationSourceLink publication={publication} />
+      ) : publication.body?.length > 0 && (
+        <ActionLink to={`${base}/${publication.slug}`} label={`Leer texto de ${publication.title}`}>
+          Leer texto
         </ActionLink>
-      </div>
+      )}
     </article>
   )
 }
 
-function PublicationList({ entries, base, Heading, showSource }) {
+function PublicationList({ entries, base, Heading }) {
   return (
     <div className="publication-list">
       {entries.map((publication) => (
@@ -221,7 +258,6 @@ function PublicationList({ entries, base, Heading, showSource }) {
           publication={publication}
           base={base}
           Heading={Heading}
-          showSource={showSource}
         />
       ))}
     </div>
@@ -339,12 +375,12 @@ function AboutPage() {
         </div>
         <Portrait />
       </section>
-      <section className="tonal-section">
-        <div className="shell section split-section">
-          <h2>Temas que orientan mi trabajo</h2>
-          <TopicList topics={workThemes} />
-        </div>
-      </section>
+      <TopicCardSection
+        id="about-work-topics-title"
+        title="Temas que orientan mi trabajo"
+        topics={workThemes}
+        icons={workThemeIcons}
+      />
       <section className="shell section split-section">
         <h2>Escritura y literatura</h2>
         <div className="measure">
@@ -378,12 +414,12 @@ function LawPage() {
           implementación de ajustes razonables para la inclusión laboral.
         </p>
       </section>
-      <section className="tonal-section">
-        <div className="shell section split-section">
-          <h2>Temas de interés</h2>
-          <TopicList topics={legalFocus} />
-        </div>
-      </section>
+      <TopicCardSection
+        id="legal-focus-title"
+        title="Temas de interés"
+        topics={legalFocus}
+        icons={legalFocusIcons}
+      />
       <section className="shell section">
         <div className="section-heading">
           <h2>Lecturas relacionadas</h2>
@@ -400,11 +436,11 @@ function PublicationsPage() {
   return (
     <>
       <PageHeading title="Publicaciones">
-        Artículos académicos y jurídicos y columnas publicadas en otros medios. Puedes abrir
-        el texto original en su medio o consultar la reseña editorial.
+        Artículos académicos y jurídicos y columnas de opinión. Cada ficha enlaza al texto
+        en el medio donde se publicó.
       </PageHeading>
       <div className="shell section section-divider archive-list">
-        <PublicationList entries={publications} Heading="h2" showSource />
+        <PublicationList entries={publications} Heading="h2" />
       </div>
     </>
   )
@@ -446,19 +482,43 @@ function ContactPage() {
   return (
     <>
       <PageHeading title="Contacto">
-        Puedes escribirme para conversar sobre una consulta profesional o proponer una publicación,
-        entrevista, charla o actividad cultural.
+        Si tienes una consulta profesional, una propuesta editorial o una invitación,
+        puedes escribirme directamente.
       </PageHeading>
-      <section className="shell section section-divider contact-details">
-        <h2>Correo electrónico</h2>
-        <p className="email-address">{email}</p>
-        <a className="button primary-action" href={`mailto:${email}`}>
-          <FiMail aria-hidden="true" /> Escribir por correo
-        </a>
-        <a className="text-action instagram-link" href={instagram}>
-          Instagram <FiArrowUpRight aria-hidden="true" />
-        </a>
-      </section>
+      <div className="shell section section-divider split-section contact-details">
+        <section className="contact-channel dark" aria-labelledby="contact-channels-title">
+          <h2 id="contact-channels-title">Canales de contacto</h2>
+          <p className="email-address">{email}</p>
+          <div className="actions">
+            <a className="button light-action" href={`mailto:${email}`}>
+              <FiMail aria-hidden="true" /> Escribir por correo
+            </a>
+            <a className="button contact-whatsapp" href={whatsapp}>
+              <FaWhatsapp aria-hidden="true" /> Escribir por WhatsApp
+            </a>
+          </div>
+          <a className="text-action instagram-link" href={instagram}>
+            Ver perfil de Instagram <FiArrowUpRight aria-hidden="true" />
+          </a>
+        </section>
+        <section aria-labelledby="contact-topics-title">
+          <h2 id="contact-topics-title">Escríbenos para:</h2>
+          <dl className="contact-topics">
+            <dt>Consultas profesionales</dt>
+            <dd>Derecho administrativo, gestión pública, accesibilidad e inclusión.</dd>
+            <dt>Publicaciones y entrevistas</dt>
+            <dd>Propuestas de artículos, entrevistas y colaboraciones editoriales.</dd>
+            <dt>Charlas y actividades culturales</dt>
+            <dd>Invitaciones a mesas de diálogo, encuentros académicos o actividades literarias.</dd>
+          </dl>
+          <h3>Qué incluir en tu mensaje</h3>
+          <p className="contact-note">
+            Cuéntame brevemente el motivo de tu mensaje y el contexto de la consulta o propuesta.
+            Si organizas una actividad, incluye la fecha, el formato y el nombre de la institución
+            u organización, si corresponde.
+          </p>
+        </section>
+      </div>
     </>
   )
 }
