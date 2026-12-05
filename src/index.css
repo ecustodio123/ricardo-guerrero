@@ -1,54 +1,71 @@
-@import "tailwindcss";
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./assets/fonts/cormorant-garamond.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('./assets/fonts/source-sans-3.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
 
 :root {
-  --accent: #6f1730;
-  --bg: #fff8ed;
-  --border: #e4d7c5;
-  --surface: #fffdf8;
-  --text: #5d5550;
-  --text-h: #211819;
-  --heading: Georgia, 'Times New Roman', serif;
-  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
+  color-scheme: light;
+  --color-navy: #142536;
+  --color-ivory: #F2EFE7;
+  --color-graphite: #252525;
+  --color-champagne: #CBB48C;
+  --color-muted: color-mix(in srgb, var(--color-graphite) 79%, var(--color-ivory));
+  --color-line: color-mix(in srgb, var(--color-navy) 20%, var(--color-ivory));
+  --color-tonal: color-mix(in srgb, var(--color-champagne) 14%, var(--color-ivory));
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --gutter: clamp(22px, 4.4vw, 64px);
+  --section-space: clamp(46px, 6vw, 94px);
+  background: var(--color-ivory);
+  color: var(--color-graphite);
+  font-family: var(--font-body);
+  font-size: 18px;
   font-synthesis: none;
-  line-height: 1.5;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.55;
 }
 
-* {
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+body { margin: 0; }
 
-body {
+h1, h2, h3 {
   margin: 0;
-  min-width: 320px;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.04;
+  overflow-wrap: anywhere;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
+h1 { font-size: clamp(3rem, 5.9vw, 5rem); }
+h2 { font-size: clamp(2.05rem, 4vw, 3.2rem); }
+h3 { font-size: clamp(1.55rem, 2.5vw, 2rem); }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--accent) 72%, white);
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; }
+figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+svg { flex: none; }
+
+:focus-visible {
+  outline: 2px solid var(--color-navy);
   outline-offset: 4px;
 }
 
-#root {
-  background:
-    linear-gradient(rgba(255, 248, 237, 0.92), rgba(255, 248, 237, 0.92)),
-    radial-gradient(circle at top left, rgba(111, 23, 48, 0.1), transparent 36%);
-  min-height: 100svh;
+.dark :focus-visible { outline-color: var(--color-champagne); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
 }
