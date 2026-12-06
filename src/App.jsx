@@ -372,16 +372,12 @@ function AboutPage() {
             También he participado en proyectos de accesibilidad y autonomía para personas con discapacidad, así
             como en iniciativas de ajustes razonables para la inclusión laboral.
           </p>
-          <h2>Trayectoria y formación</h2>
+          <h2>Formación y publicaciones</h2>
           <p>
-            Me formé como abogado en la Pontificia Universidad Católica del Perú y cursé estudios
-            de posgrado en Derecho Constitucional y Derechos Humanos en la Universidad Nacional
-            Mayor de San Marcos.
+            Soy abogado por la Pontificia Universidad Católica del Perú, donde actualmente curso la Maestría en Derecho Administrativo. También cursé estudios de posgrado en Derecho Constitucional y Derechos Humanos en la Universidad Nacional Mayor de San Marcos.
           </p>
           <p>
-            En 2020 publiqué con Mariela Noles Cotito un estudio sobre la respuesta del Estado peruano
-            a la pandemia desde la perspectiva de la discapacidad. También he escrito sobre
-            accesibilidad en las elecciones y el derecho a participar en la vida pública.
+            En 2020 publiqué con Mariela Noles Cotito La discapacidad en emergencia, un estudio sobre cómo las medidas adoptadas por el Estado peruano durante la pandemia afectaron a las personas con discapacidad física severa. También he escrito sobre las barreras que enfrentan las personas con discapacidad para participar en las elecciones y en la vida pública.
           </p>
         </div>
       </div>
