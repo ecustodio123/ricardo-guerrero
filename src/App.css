@@ -5,7 +5,7 @@
 }
 
 main { flex: 1; }
-main:focus { outline: none; }
+main:focus-visible { outline-offset: -2px; }
 
 .shell {
   width: min(100% - 2 * var(--gutter), 1280px);
@@ -40,7 +40,7 @@ main:focus { outline: none; }
 
 .header-shell {
   display: grid;
-  grid-template-columns: minmax(0, auto) minmax(max-content, 1fr) auto;
+  grid-template-columns: minmax(0, clamp(220px, 29vw - 40px, 380px)) minmax(0, 1fr);
   align-items: center;
   gap: clamp(15px, 2vw, 36px);
   min-height: 83px;
@@ -71,22 +71,27 @@ main:focus { outline: none; }
   height: var(--brand-mark-height);
 }
 
+.brand span { overflow-wrap: anywhere; }
+
 .site-nav {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: end;
-  gap: clamp(12px, 1.5vw, 24px);
+  gap: 0 clamp(12px, 1.5vw, 24px);
   font-size: .89rem;
 }
 
-.site-nav a, .site-footer nav a {
+.site-nav > a:not(.button), .site-footer nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   text-decoration: none;
 }
 
-.site-nav a { color: var(--color-muted); }
-.site-nav a[aria-current], .site-nav a:hover {
+.site-nav > a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.site-nav > a:not(.button) { color: var(--color-muted); }
+.site-nav > a:not(.button)[aria-current], .site-nav > a:not(.button):hover {
   color: var(--color-navy);
   text-decoration: underline;
   text-decoration-color: var(--color-navy);
@@ -317,15 +322,15 @@ main:focus { outline: none; }
 }
 
 .publication-subtitle {
-  display: block;
   margin-top: 5px;
+  color: var(--color-navy);
   font-family: var(--font-body);
   font-size: .95rem;
   font-weight: 600;
   line-height: 1.32;
 }
 
-.publication-card p {
+.publication-card > p:not(.publication-subtitle) {
   margin-block: 10px 11px;
   color: var(--color-muted);
 }
@@ -456,7 +461,7 @@ section.prose > p { max-width: 70ch; }
     min-height: 67px;
   }
 
-  .site-nav, .talk-button { display: none; }
+  .site-nav { display: none; }
 
   .menu-toggle {
     display: inline-flex;
@@ -482,8 +487,7 @@ section.prose > p { max-width: 70ch; }
     border-top: 1px solid var(--color-line);
   }
 
-  .site-nav.is-open + .talk-button {
-    display: inline-flex;
+  .site-nav .talk-button {
     grid-column: 1 / -1;
     margin: 2px 0 6px;
   }

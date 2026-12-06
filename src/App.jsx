@@ -55,7 +55,7 @@ function BrandLogo({ monogram, onClick }) {
   )
 }
 
-function Header() {
+function Header({ pathname }) {
   const [expanded, setExpanded] = useState(false)
   const menuButton = useRef(null)
 
@@ -95,12 +95,19 @@ function Header() {
           aria-label="Navegación principal"
         >
           {navigation.map(([to, label]) => (
-            <NavLink key={to} to={to} onClick={closeMenu}>{label}</NavLink>
+            <NavLink
+              key={to}
+              to={to}
+              aria-current={pathname === to ? 'page' : 'location'}
+              onClick={closeMenu}
+            >
+              {label}
+            </NavLink>
           ))}
+          <NavLink className="button primary-action talk-button" to="/contacto" onClick={closeMenu}>
+            Hablemos
+          </NavLink>
         </nav>
-        <NavLink className="button primary-action talk-button" to="/contacto" onClick={closeMenu}>
-          Hablemos
-        </NavLink>
       </div>
     </header>
   )
@@ -129,12 +136,12 @@ function Layout({ children }) {
   const main = useRef(null)
 
   useEffect(() => {
-    const heading = main.current.querySelector('h1').textContent
-    document.title = pathname === '/' ? name : `${heading} · ${name}`
+    const heading = main.current.querySelector('h1')
+    document.title = pathname === '/' ? name : `${heading.textContent} · ${name}`
 
     if (previousPath.current !== pathname) {
       previousPath.current = pathname
-      main.current.focus({ preventScroll: true })
+      heading.focus({ preventScroll: true })
       window.scrollTo(0, 0)
     }
   }, [pathname])
@@ -142,8 +149,8 @@ function Layout({ children }) {
   return (
     <>
       <a className="skip-link" href="#contenido">Ir al contenido</a>
-      <Header key={pathname} />
-      <main id="contenido" ref={main} tabIndex={-1}>{children}</main>
+      <Header key={pathname} pathname={pathname} />
+      <main id="contenido" aria-labelledby="titulo-pagina" ref={main} tabIndex={-1}>{children}</main>
       <Footer />
     </>
   )
@@ -160,7 +167,7 @@ function ActionLink({ to, children, label }) {
 function PageHeading({ title, children }) {
   return (
     <header className="shell page-heading">
-      <h1>{title}</h1>
+      <h1 id="titulo-pagina" tabIndex={-1}>{title}</h1>
       {children && <p>{children}</p>}
     </header>
   )
@@ -182,7 +189,7 @@ function Portrait({ priority = false }) {
 
 function TopicList({ topics, className = 'topic-list', icons }) {
   return (
-    <ul className={className}>
+    <ul className={className} role="list">
       {topics.map(({ title, text }) => {
         const Icon = icons?.[title]
 
@@ -233,10 +240,8 @@ function PublicationCard({ publication, base = '/publicaciones', Heading = 'h3' 
   return (
     <article className="publication-card">
       <PublicationMeta publication={publication} />
-      <Heading>
-        {publication.title}
-        {publication.subtitle && <span className="publication-subtitle">{publication.subtitle}</span>}
-      </Heading>
+      <Heading>{publication.title}</Heading>
+      {publication.subtitle && <p className="publication-subtitle">{publication.subtitle}</p>}
       <p>{publication.summary}</p>
       {publication.sourceHref ? (
         <PublicationSourceLink publication={publication} />
@@ -283,7 +288,7 @@ function HomePage() {
     <>
       <section className="shell home-hero">
         <div className="hero-copy">
-          <h1>Ricardo Guerrero<br className="hero-break" /> Custodio</h1>
+          <h1 id="titulo-pagina" tabIndex={-1}>Ricardo Guerrero<br className="hero-break" /> Custodio</h1>
           <p className="hero-descriptor">Derecho, pensamiento y ciudadanía.</p>
           <p className="hero-intro">
             Un espacio propio para compartir mi trayectoria, publicaciones y reflexiones sobre derecho,
@@ -542,7 +547,7 @@ function ArticlePage({ entries = publications, base = '/publicaciones', label = 
           <FiArrowLeft aria-hidden="true" /> {label}
         </Link>
         <PublicationMeta publication={article} />
-        <h1>{article.title}</h1>
+        <h1 id="titulo-pagina" tabIndex={-1}>{article.title}</h1>
         {article.subtitle && <p className="article-subtitle">{article.subtitle}</p>}
         {article.authors && <p className="byline">{article.authors}</p>}
         {article.sourceHref && <PublicationSourceLink publication={article} className="button primary-action" />}
@@ -551,7 +556,7 @@ function ArticlePage({ entries = publications, base = '/publicaciones', label = 
         <div className="prose">
           {!article.body && <h2>Reseña editorial</h2>}
           {(article.body ?? [article.summary]).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <ul className="article-tags" aria-label="Temas">
+          <ul className="article-tags" role="list" aria-label="Temas">
             {article.tags.map((tag) => <li className="tag" key={tag}>{tag}</li>)}
           </ul>
         </div>
