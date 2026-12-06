@@ -211,7 +211,7 @@ main:focus-visible { outline-offset: -2px; }
 
 .portrait img { width: 100%; }
 
-.split-section, .about-profile {
+.split-section {
   display: grid;
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
   align-items: start;
@@ -219,28 +219,34 @@ main:focus-visible { outline-offset: -2px; }
 }
 
 .about-profile {
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(28px, 4.4vw, 64px);
+  padding-block: clamp(24px, 3.5vw, 48px) clamp(32px, 5vw, 64px);
+}
+
+.about-profile .portrait {
+  max-width: 400px;
+  justify-self: start;
+}
+
+@media (min-width: 900px) {
+  .about-profile { grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); }
+
+  .about-profile .portrait {
+    grid-area: 1 / 2;
+    max-width: 510px;
+    justify-self: end;
+  }
+
+  .about-profile-copy { grid-area: 1 / 1; }
 }
 
 .split-section .text-action, .editorial-pair .text-action { margin-top: 12px; }
 
-.topic-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.topic-list li {
-  border-top: 1px solid var(--color-line);
-  padding-block: 18px 20px;
-}
-
-.topic-list p { margin-top: 7px; }
-
 .topic-card-section h2 { margin-bottom: clamp(32px, 3vw, 40px); }
+.topic-card-section > .text-action { margin-top: 20px; }
 
 .topic-cards {
   display: grid;
@@ -359,6 +365,7 @@ main:focus-visible { outline-offset: -2px; }
 .contact-band .button { justify-self: end; }
 
 .page-heading { padding-block: clamp(46px, 6vw, 84px); }
+.about-heading { padding-block-end: clamp(24px, 3.5vw, 48px); }
 
 .page-heading > p {
   max-width: 60ch;
@@ -499,7 +506,7 @@ section.prose > p { max-width: 70ch; }
   .topic-cards { grid-template-columns: minmax(0, 1fr); }
   .topic-cards li { padding: 24px; }
 
-  .home-hero, .split-section, .about-profile, .editorial-pair {
+  .home-hero, .split-section, .editorial-pair {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -518,7 +525,6 @@ section.prose > p { max-width: 70ch; }
 }
 
 @media (max-width: 400px) {
-  .topic-list { grid-template-columns: minmax(0, 1fr); }
   .hero-copy .actions { gap: 9px; }
   .hero-copy .button { padding-inline: 13px; }
 }

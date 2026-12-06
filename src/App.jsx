@@ -164,9 +164,9 @@ function ActionLink({ to, children, label }) {
   )
 }
 
-function PageHeading({ title, children }) {
+function PageHeading({ title, children, className = '' }) {
   return (
-    <header className="shell page-heading">
+    <header className={`shell page-heading ${className}`.trim()}>
       <h1 id="titulo-pagina" tabIndex={-1}>{title}</h1>
       {children && <p>{children}</p>}
     </header>
@@ -187,9 +187,9 @@ function Portrait({ priority = false }) {
   )
 }
 
-function TopicList({ topics, className = 'topic-list', icons }) {
+function TopicList({ topics, icons }) {
   return (
-    <ul className={className} role="list">
+    <ul className="topic-cards" role="list">
       {topics.map(({ title, text }) => {
         const Icon = icons?.[title]
 
@@ -205,11 +205,12 @@ function TopicList({ topics, className = 'topic-list', icons }) {
   )
 }
 
-function TopicCardSection({ id, title, topics, icons }) {
+function TopicCardSection({ id, title, topics, icons, children }) {
   return (
     <section className="shell section section-divider topic-card-section" aria-labelledby={id}>
       <h2 id={id}>{title}</h2>
-      <TopicList topics={topics} className="topic-cards" icons={icons} />
+      <TopicList topics={topics} icons={icons} />
+      {children}
     </section>
   )
 }
@@ -316,15 +317,14 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="tonal-section">
-        <div className="shell section split-section">
-          <div className="section-lead">
-            <h2>Ámbitos de trabajo y pensamiento</h2>
-            <ActionLink to="/derecho">Ver especialización</ActionLink>
-          </div>
-          <TopicList topics={workThemes} />
-        </div>
-      </section>
+      <TopicCardSection
+        id="home-work-topics-title"
+        title="Ámbitos de trabajo y pensamiento"
+        topics={workThemes}
+        icons={workThemeIcons}
+      >
+        <ActionLink to="/derecho">Ver especialización</ActionLink>
+      </TopicCardSection>
 
       <section className="shell section">
         <div className="section-heading">
@@ -355,15 +355,21 @@ function HomePage() {
 function AboutPage() {
   return (
     <>
-      <PageHeading title="Sobre mí">
-        Mi trabajo reúne práctica jurídica, estudio y escritura sobre la vida pública.
+      <PageHeading title="Sobre mí" className="about-heading">
+        Soy abogado y trabajo en derecho administrativo y gestión pública. Me interesa cómo las
+        decisiones del Estado afectan la vida cotidiana y qué puede hacer una institución para
+        eliminar las barreras que impiden ejercer un derecho.
       </PageHeading>
-      <section className="shell section section-divider about-profile">
-        <div className="prose">
-          <h2>Perfil profesional</h2>
+      <div className="shell section section-divider about-profile">
+        <Portrait />
+        <div className="prose about-profile-copy">
+          <h2>Experiencia en el sector público</h2>
           <p>
-            Soy abogado y mi enfoque profesional comprende el derecho administrativo y la gestión pública.
-            He participado en proyectos de accesibilidad y autonomía para personas con discapacidad, así
+            Entre 2012 y 2018 trabajé en la Contraloría General de la República. Actualmente formo
+            parte de la Oficina General de Asuntos Legales del Ministerio de Relaciones Exteriores.
+          </p>
+          <p>
+            También he participado en proyectos de accesibilidad y autonomía para personas con discapacidad, así
             como en iniciativas de ajustes razonables para la inclusión laboral.
           </p>
           <h2>Trayectoria y formación</h2>
@@ -378,15 +384,8 @@ function AboutPage() {
             accesibilidad en las elecciones y el derecho a participar en la vida pública.
           </p>
         </div>
-        <Portrait />
-      </section>
-      <TopicCardSection
-        id="about-work-topics-title"
-        title="Temas que orientan mi trabajo"
-        topics={workThemes}
-        icons={workThemeIcons}
-      />
-      <section className="shell section split-section">
+      </div>
+      <section className="shell section section-divider split-section">
         <h2>Escritura y literatura</h2>
         <div className="measure">
           <p>
