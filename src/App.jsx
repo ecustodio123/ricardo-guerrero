@@ -448,6 +448,13 @@ function LawPage() {
   )
 }
 
+const archivePublications = [...publications].sort((first, second) => {
+  const academicFirst = Number(second.category === 'Publicación académica') -
+    Number(first.category === 'Publicación académica')
+
+  return academicFirst || second.date.localeCompare(first.date)
+})
+
 function PublicationsPage() {
   return (
     <>
@@ -456,7 +463,7 @@ function PublicationsPage() {
         en el medio donde se publicó.
       </PageHeading>
       <div className="shell section section-divider archive-list">
-        <PublicationList entries={publications} Heading="h2" />
+        <PublicationList entries={archivePublications} Heading="h2" />
       </div>
     </>
   )
@@ -465,7 +472,10 @@ function PublicationsPage() {
 function ReflectionsPage() {
   return (
     <>
-      <PageHeading title="Reflexiones">{reflectionsIntro}</PageHeading>
+      <PageHeading title="Reflexiones">
+        Escribo sobre decisiones públicas que se sienten en la vida diaria. A veces, todo empieza
+        con algo tan concreto como poder entrar a un auditorio.
+      </PageHeading>
       {reflections.length > 0 ? (
         <div className="shell section section-divider archive-list">
           <PublicationList entries={reflections} base="/reflexiones" Heading="h2" />
@@ -502,8 +512,8 @@ function ContactPage() {
   return (
     <>
       <PageHeading title="Contacto">
-        Si tienes una consulta profesional, una propuesta editorial o una invitación,
-        puedes escribirme directamente.
+        Si quieres conversar sobre alguna de mis publicaciones, invitarme a una actividad académica
+        o cultural, o proponer una colaboración, puedes escribirme por aquí.
       </PageHeading>
       <div className="shell section section-divider split-section contact-details">
         <section className="contact-channel dark" aria-labelledby="contact-channels-title">
@@ -522,7 +532,7 @@ function ContactPage() {
           </a>
         </section>
         <section aria-labelledby="contact-topics-title">
-          <h2 id="contact-topics-title">Escríbenos para:</h2>
+          <h2 id="contact-topics-title">Escríbeme para:</h2>
           <dl className="contact-topics">
             <dt>Consultas profesionales</dt>
             <dd>Derecho administrativo, gestión pública, accesibilidad e inclusión.</dd>
