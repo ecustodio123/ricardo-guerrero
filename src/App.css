@@ -155,6 +155,15 @@ main:focus-visible { outline-offset: -2px; }
 
 .text-action:hover { text-decoration-color: currentColor; }
 
+.literary-instagram-inline {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.literary-instagram-inline:hover { text-decoration-thickness: 2px; }
+.literary-instagram-action { margin-top: 12px; overflow-wrap: anywhere; }
+
 .actions {
   display: flex;
   align-items: start;

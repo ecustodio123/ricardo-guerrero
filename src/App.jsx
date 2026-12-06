@@ -44,6 +44,8 @@ const legalFocusIcons = {
 const literatureIntro =
   'Un espacio para la poesía y la escritura literaria, donde la palabra da forma a la memoria, los afectos y la experiencia cotidiana.'
 
+const literaryInstagram = 'https://www.instagram.com/desde.latencia/'
+
 const dateFormatter = new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeZone: 'UTC' })
 
 function BrandLogo({ monogram, onClick }) {
@@ -161,6 +163,20 @@ function ActionLink({ to, children, label }) {
     <Link className="text-action" to={to} aria-label={label}>
       {children} <FiArrowRight aria-hidden="true" />
     </Link>
+  )
+}
+
+function LiteraryInstagramLink({ children, className }) {
+  return (
+    <a
+      className={className}
+      href={literaryInstagram}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${children} (se abre en una pestaña nueva)`}
+    >
+      {children}
+    </a>
   )
 }
 
@@ -385,9 +401,9 @@ function AboutPage() {
         <h2>Escritura y literatura</h2>
         <div className="measure">
           <p>
-            La escritura me permite examinar cómo las decisiones jurídicas repercuten en la vida
-            cotidiana. La poesía ocupa otro lugar en esa misma práctica de escritura, con atención
-            a la memoria, los afectos y la experiencia personal.
+            También escribo poesía. En{' '}
+            <LiteraryInstagramLink className="literary-instagram-inline">@desde.latencia</LiteraryInstagramLink>{' '}
+            comparto poemas sobre la memoria, los afectos y lo que guardamos en las cosas de todos los días.
           </p>
           <div className="actions">
             <ActionLink to="/publicaciones">Ver publicaciones</ActionLink>
@@ -467,12 +483,16 @@ function ReflectionsPage() {
 function PoetryPage() {
   return (
     <>
-      <PageHeading title="Literatura">{literatureIntro}</PageHeading>
+      <PageHeading title="desde.latencia">
+        Un espacio de escritura y poesía sobre la memoria, los afectos y lo que guardamos en las
+        cosas de todos los días.
+      </PageHeading>
       <section className="shell section section-divider prose">
         <h2>Poesía y lecturas</h2>
-        <p>Aún no hay poemas ni registros de lectura disponibles en este espacio.</p>
-        <p>Mientras tanto, puedes leer las columnas de opinión de Ricardo en su archivo editorial.</p>
-        <ActionLink to="/publicaciones">Ver publicaciones</ActionLink>
+        <p>Por ahora, puedes encontrar mis poemas en Instagram.</p>
+        <LiteraryInstagramLink className="text-action literary-instagram-action">
+          Seguir @desde.latencia en Instagram
+        </LiteraryInstagramLink>
       </section>
     </>
   )
