@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { FaWhatsapp } from 'react-icons/fa'
-import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiMail, FiMenu, FiX } from 'react-icons/fi'
+import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiLinkedin, FiMail, FiMenu, FiX } from 'react-icons/fi'
 import {
   LuBookOpen,
   LuFileSearch,
@@ -15,7 +15,7 @@ import monogramIvory from './assets/brand/rgc-monogram-ivory.svg?no-inline'
 import monogramNavy from './assets/brand/rgc-monogram-navy.svg?no-inline'
 import portrait from './assets/profile-ricardo.jpg'
 import { publications, reflections, reflectionsIntro, selectedPublications } from './content/editorial.js'
-import { email, instagram, legalFocus, name, whatsapp, workThemes } from './content/profile.js'
+import { email, instagram, legalFocus, linkedin, name, whatsapp, workThemes } from './content/profile.js'
 import './App.css'
 
 const navigation = [
@@ -123,10 +123,19 @@ function Footer() {
           <BrandLogo monogram={monogramIvory} />
           <p>Derecho, pensamiento y ciudadanía.</p>
         </div>
-        <nav aria-label="Navegación del pie de página">
-          {navigation.slice(1).map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
-          <Link to="/contacto">Contacto</Link>
-        </nav>
+        <div className="footer-links">
+          <nav aria-label="Navegación del pie de página">
+            {navigation.slice(1).map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
+            <Link to="/contacto">Contacto</Link>
+          </nav>
+          <LinkedInLink />
+        </div>
+        <div className="footer-note">
+          <p>
+            Las opiniones expresadas en este sitio son a título personal y no representan la
+            posición de las instituciones con las que mantengo o he mantenido vínculo profesional.
+          </p>
+        </div>
       </div>
     </footer>
   )
@@ -176,6 +185,20 @@ function LiteraryInstagramLink({ children, className }) {
       aria-label={`${children} (se abre en una pestaña nueva)`}
     >
       {children}
+    </a>
+  )
+}
+
+function LinkedInLink() {
+  return (
+    <a
+      className="text-action linkedin-link"
+      href={linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Perfil de ${name} en LinkedIn (se abre en una pestaña nueva)`}
+    >
+      <FiLinkedin aria-hidden="true" focusable="false" /> LinkedIn
     </a>
   )
 }
@@ -308,8 +331,10 @@ function HomePage() {
           <h1 id="titulo-pagina" tabIndex={-1}>Ricardo Guerrero<br className="hero-break" /> Custodio</h1>
           <p className="hero-descriptor">Derecho, pensamiento y ciudadanía.</p>
           <p className="hero-intro">
-            Un espacio propio para compartir mi trayectoria, publicaciones y reflexiones sobre derecho,
-            gestión pública, ciudadanía e inclusión, con un lugar para la literatura.
+            Soy abogado por la Pontificia Universidad Católica del Perú y actualmente curso la
+            Maestría en Derecho Administrativo en esa misma universidad. Aquí comparto mi
+            trayectoria, publicaciones y reflexiones sobre derecho, gestión pública, ciudadanía
+            e inclusión, con un lugar para la literatura.
           </p>
           <div className="actions">
             <Link className="button primary-action" to="/publicaciones">
@@ -325,9 +350,9 @@ function HomePage() {
         <h2>Trayectoria y escritura</h2>
         <div className="measure">
           <p>
-            Soy abogado por la Pontificia Universidad Católica del Perú y cursé estudios de posgrado en
-            Derecho Constitucional y Derechos Humanos. En mi trabajo sobre accesibilidad y en mis
-            publicaciones examino de qué manera las decisiones públicas afectan el ejercicio de los derechos.
+            Cursé estudios de posgrado en Derecho Constitucional y Derechos Humanos. En mi trabajo
+            sobre accesibilidad y en mis publicaciones examino de qué manera las decisiones públicas
+            afectan el ejercicio de los derechos.
           </p>
           <ActionLink to="/sobre-mi">Conocer mi trayectoria</ActionLink>
         </div>
@@ -527,9 +552,12 @@ function ContactPage() {
               <FaWhatsapp aria-hidden="true" /> Escribir por WhatsApp
             </a>
           </div>
-          <a className="text-action instagram-link" href={instagram}>
-            Ver perfil de Instagram <FiArrowUpRight aria-hidden="true" />
-          </a>
+          <div className="actions">
+            <a className="text-action instagram-link" href={instagram}>
+              Ver perfil de Instagram <FiArrowUpRight aria-hidden="true" />
+            </a>
+            <LinkedInLink />
+          </div>
         </section>
         <section aria-labelledby="contact-topics-title">
           <h2 id="contact-topics-title">Escríbeme para:</h2>

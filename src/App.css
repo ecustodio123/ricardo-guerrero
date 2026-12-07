@@ -433,6 +433,7 @@ section.prose > p { max-width: 70ch; }
 
 .email-address { margin-block: 10px 20px; overflow-wrap: anywhere; }
 .contact-channel .instagram-link { display: flex; color: inherit; }
+.dark .linkedin-link { color: inherit; }
 
 .contact-topics { margin: 24px 0; }
 .contact-topics dt {
@@ -460,11 +461,25 @@ section.prose > p { max-width: 70ch; }
 
 .site-footer p { margin-top: 6px; font-size: .9rem; }
 
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0 19px;
   font-size: .9rem;
+}
+
+.footer-note { flex-basis: 100%; }
+.footer-note p {
+  max-width: 72ch;
+  font-size: .78rem;
+  line-height: 1.55;
 }
 
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 5px; }

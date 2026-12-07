@@ -1,6 +1,7 @@
 export const name = 'Ricardo Guerrero Custodio'
 export const email = 'ricardo@rgc.pe'
 export const instagram = 'https://www.instagram.com/rguerrerocustodio/'
+export const linkedin = 'https://www.linkedin.com/in/ricardoguerrerocustodio/'
 export const whatsapp = 'https://wa.me/51902018325'
 
 export const workThemes = [
