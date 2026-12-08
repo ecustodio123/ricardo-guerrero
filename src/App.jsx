@@ -17,6 +17,7 @@ import portrait from './assets/profile-ricardo.jpg'
 import reflections from 'virtual:published-reflections'
 import { publications, reflectionsIntro, selectedPublications } from './content/editorial.js'
 import { email, instagram, legalFocus, linkedin, name, poetryEmail, whatsapp, workThemes } from './content/profile.js'
+import { metaAttribute, pageSeo, structuredData } from './content/seo.js'
 import { fetchPublishedPublications } from './content/supabase-publications.js'
 import { ReflectionArticle, ReflectionsArchive } from './Reflections.jsx'
 import './App.css'
@@ -151,7 +152,32 @@ function Layout({ children }) {
 
   useEffect(() => {
     const heading = main.current.querySelector('h1')
-    document.title = pathname === '/' ? name : `${heading.textContent} · ${name}`
+    const seo = pageSeo(pathname, reflections)
+    document.title = seo.title
+    const noindex = import.meta.env.DEV || document.documentElement.hasAttribute('data-noindex') || !seo.indexable
+    for (const element of document.head.querySelectorAll('[data-page-seo]')) element.remove()
+    for (const [key, value] of Object.entries({ ...seo.tags, robots: noindex ? 'noindex,follow' : 'index,follow' })) {
+      const meta = document.createElement('meta')
+      meta.setAttribute('data-page-seo', '')
+      meta.setAttribute(metaAttribute(key), key)
+      meta.content = value
+      document.head.append(meta)
+    }
+    if (seo.canonical) {
+      const canonical = document.createElement('link')
+      canonical.setAttribute('data-page-seo', '')
+      canonical.rel = 'canonical'
+      canonical.href = seo.canonical
+      document.head.append(canonical)
+    }
+    const schema = structuredData(pathname, seo, portrait)
+    if (schema) {
+      const jsonLd = document.createElement('script')
+      jsonLd.setAttribute('data-page-seo', '')
+      jsonLd.type = 'application/ld+json'
+      jsonLd.textContent = JSON.stringify(schema)
+      document.head.append(jsonLd)
+    }
 
     if (previousPath.current !== pathname) {
       previousPath.current = pathname
@@ -488,21 +514,22 @@ const archivePublications = publications.filter(({ category }) => !excludedArchi
   return academicFirst || second.date.localeCompare(first.date)
 })
 
-function PublicationsPage() {
-  const [entries, setEntries] = useState(archivePublications)
+function mergeArchive(remoteEntries) {
+  const merged = new Map(archivePublications.map((entry) => [entry.slug, entry]))
+  for (const entry of remoteEntries) {
+    if (!merged.has(entry.slug)) merged.set(entry.slug, entry)
+  }
+  return [...merged.values()]
+}
+
+function PublicationsPage({ initialEntries = [] }) {
+  const [entries, setEntries] = useState(() => mergeArchive(initialEntries))
 
   useEffect(() => {
     const controller = new AbortController()
 
     fetchPublishedPublications(controller.signal, { excludedCategories: excludedArchiveCategories }).then((remoteEntries) => {
-      if (controller.signal.aborted || remoteEntries.length === 0) return
-
-      // Preserve the existing editorial entries and their source links on duplicate slugs.
-      const merged = new Map(archivePublications.map((entry) => [entry.slug, entry]))
-      for (const entry of remoteEntries) {
-        if (!merged.has(entry.slug)) merged.set(entry.slug, entry)
-      }
-      setEntries([...merged.values()])
+      if (!controller.signal.aborted) setEntries(mergeArchive(remoteEntries))
     }).catch((error) => {
       if (!controller.signal.aborted) console.warn('No se pudieron cargar las publicaciones de Supabase.', error)
     })
@@ -523,8 +550,8 @@ function PublicationsPage() {
   )
 }
 
-function ReflectionsPage() {
-  const { status, entries } = useDocumentCatalog('Reflexiones')
+function ReflectionsPage({ initialEntries }) {
+  const { status, entries } = useDocumentCatalog('Reflexiones', initialEntries)
 
   return (
     <>
@@ -532,7 +559,10 @@ function ReflectionsPage() {
         Escribo sobre decisiones públicas que se sienten en la vida diaria. A veces, todo empieza
         con algo tan concreto como poder entrar a un auditorio.
       </PageHeading>
-      {entries.length ? <ReflectionsArchive articles={entries} /> : (
+      {(entries.length > 0 || reflections.length > 0) && (
+        <ReflectionsArchive articles={entries} webArticles={reflections} />
+      )}
+      {!entries.length && !reflections.length && (
         <p className="shell section section-divider" role="status">
           {status === 'loading' && 'Cargando reflexiones…'}
           {status === 'error' && 'No se pudieron cargar las reflexiones. Vuelve a intentarlo más tarde.'}
@@ -553,8 +583,10 @@ function ReflectionPage() {
   return <ReflectionArticle key={slug} article={article} formattedDate={formattedDate} />
 }
 
-function useDocumentCatalog(category) {
-  const [catalog, setCatalog] = useState({ status: 'loading', entries: [] })
+function useDocumentCatalog(category, initialEntries) {
+  const [catalog, setCatalog] = useState(() => initialEntries
+    ? { status: 'ready', entries: initialEntries }
+    : { status: 'loading', entries: [] })
 
   useEffect(() => {
     const controller = new AbortController()
@@ -564,7 +596,7 @@ function useDocumentCatalog(category) {
         if (!controller.signal.aborted) setCatalog({ status: 'ready', entries })
       })
       .catch(() => {
-        if (!controller.signal.aborted) setCatalog({ status: 'error', entries: [] })
+        if (!controller.signal.aborted) setCatalog(current => current.entries.length ? current : { status: 'error', entries: [] })
       })
 
     return () => controller.abort()
@@ -573,8 +605,8 @@ function useDocumentCatalog(category) {
   return catalog
 }
 
-function PoetryPage() {
-  const catalog = useDocumentCatalog('Poesía')
+function PoetryPage({ initialEntries }) {
+  const catalog = useDocumentCatalog('Poesía', initialEntries)
 
   return (
     <>
@@ -744,18 +776,18 @@ function NotFoundPage() {
   )
 }
 
-function App() {
+function App({ catalogs = {} }) {
   return (
     <Layout>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/sobre-mi" element={<AboutPage />} />
         <Route path="/derecho" element={<LawPage />} />
-        <Route path="/publicaciones" element={<PublicationsPage />} />
+        <Route path="/publicaciones" element={<PublicationsPage initialEntries={catalogs['/publicaciones']} />} />
         <Route path="/publicaciones/:slug" element={<ArticlePage />} />
-        <Route path="/reflexiones" element={<ReflectionsPage />} />
+        <Route path="/reflexiones" element={<ReflectionsPage initialEntries={catalogs['/reflexiones']} />} />
         <Route path="/reflexiones/:slug" element={<ReflectionPage />} />
-        <Route path="/poesia" element={<PoetryPage />} />
+        <Route path="/poesia" element={<PoetryPage initialEntries={catalogs['/poesia']} />} />
         <Route path="/contacto" element={<ContactPage />} />
         <Route path="/medios" element={<MediaPage />} />
         <Route path="*" element={<NotFoundPage />} />

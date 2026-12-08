@@ -7,4 +7,5 @@ import { reflectionPages } from './scripts/reflection-pages.js'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss(), reflectionPages(), localPublicationPdf()],
+  preview: { headers: { 'X-Robots-Tag': 'noindex' } },
 })

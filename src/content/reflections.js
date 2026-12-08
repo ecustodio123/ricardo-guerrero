@@ -5,7 +5,7 @@ import { name } from './profile.js'
  * @typedef {{type: 'paragraph', parts: InlineText[]} |
  *   {type: 'heading', level: 2 | 3, parts: InlineText[]} |
  *   {type: 'list', ordered?: boolean, items: InlineText[][]}} ReflectionBlock
- * @typedef {{slug: string, title: string, description: string, author: string,
+ * @typedef {{slug: string, publicationSlug?: string, title: string, description: string, author: string,
  *   date?: string, categories: string[], status: 'draft' | 'published',
  *   socialImage: null | {src: string, alt: string, width: number, height: number, type: string},
  *   content: ReflectionBlock[]}} Reflection
@@ -15,6 +15,7 @@ import { name } from './profile.js'
 export const reflections = [
   {
     slug: 'el-derecho-tambien-se-mide-en-puertas-abiertas',
+    publicationSlug: 'reflexion-1',
     title: 'El derecho también se mide en puertas abiertas',
     description: 'Sobre la distancia entre reconocer un derecho y garantizar las condiciones para ejercerlo.',
     author: name,

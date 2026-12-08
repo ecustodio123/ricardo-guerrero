@@ -475,7 +475,8 @@ main:focus-visible { outline-offset: -2px; }
 
 .reflection-card-content h2 { font-size: clamp(1.85rem, 3.2vw, 2.6rem); }
 .reflection-card-content > p { color: var(--color-muted); }
-.reflection-card-content > .text-action { margin-top: auto; min-height: 44px; }
+.reflection-card-actions { margin-top: auto; }
+.reflection-card-actions .text-action { min-height: 44px; }
 
 .reflection-categories {
   display: flex;

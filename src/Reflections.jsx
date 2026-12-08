@@ -12,28 +12,44 @@ function Categories({ categories }) {
   )
 }
 
-export function ReflectionsArchive({ articles }) {
+export function ReflectionsArchive({ articles, webArticles }) {
+  const availablePdfs = new Set(articles.map(({ slug }) => slug))
+  const entries = [
+    ...articles.map(article => ({ article, web: webArticles.find(({ publicationSlug }) => publicationSlug === article.slug) })),
+    ...webArticles.filter(({ publicationSlug }) => !availablePdfs.has(publicationSlug)).map(web => ({ web })),
+  ]
+
   return (
     <div className="shell section section-divider reflection-list">
-      {articles.map(article => (
-        <article key={article.slug} className="reflection-card">
+      {entries.map(({ article, web }) => (
+        <article key={article ? `pdf-${article.slug}` : web.slug} className="reflection-card">
           <div className="reflection-cover" aria-hidden="true">
             <p>RGC · REFLEXIONES</p>
-            <span>{article.title}</span>
+            <span>{article?.title ?? web.title}</span>
             <p>Derecho, pensamiento y ciudadanía</p>
           </div>
           <div className="reflection-card-content">
-            <h2>{article.title}</h2>
-            {article.summary && <p>{article.summary}</p>}
-            <a
-              className="text-action"
-              href={`/api/reflexiones/${encodeURIComponent(article.slug)}/pdf`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Leer reflexión en PDF: ${article.title} (abre en una pestaña nueva)`}
-            >
-              Leer reflexión en PDF <FiArrowUpRight aria-hidden="true" />
-            </a>
+            <h2>{article?.title ?? web.title}</h2>
+            {(article?.summary || web?.description) && <p>{article?.summary || web.description}</p>}
+            {web && <p className="byline">{web.author}</p>}
+            <div className="actions reflection-card-actions">
+              {article && (
+                <a
+                  className="text-action"
+                  href={`/api/reflexiones/${encodeURIComponent(article.slug)}/pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Leer reflexión en PDF: ${article.title} (abre en una pestaña nueva)`}
+                >
+                  Leer reflexión en PDF <FiArrowUpRight aria-hidden="true" />
+                </a>
+              )}
+              {web && (
+                <Link className="text-action" to={`/reflexiones/${web.slug}`} aria-label={`Leer versión web: ${web.title}`}>
+                  Leer versión web
+                </Link>
+              )}
+            </div>
           </div>
         </article>
       ))}
