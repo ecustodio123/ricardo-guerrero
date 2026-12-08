@@ -14,8 +14,11 @@ import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-rout
 import monogramIvory from './assets/brand/rgc-monogram-ivory.svg?no-inline'
 import monogramNavy from './assets/brand/rgc-monogram-navy.svg?no-inline'
 import portrait from './assets/profile-ricardo.jpg'
-import { publications, reflections, reflectionsIntro, selectedPublications } from './content/editorial.js'
-import { email, instagram, legalFocus, linkedin, name, whatsapp, workThemes } from './content/profile.js'
+import reflections from 'virtual:published-reflections'
+import { publications, reflectionsIntro, selectedPublications } from './content/editorial.js'
+import { email, instagram, legalFocus, linkedin, name, poetryEmail, whatsapp, workThemes } from './content/profile.js'
+import { fetchPublishedPublications } from './content/supabase-publications.js'
+import { ReflectionArticle, ReflectionsArchive } from './Reflections.jsx'
 import './App.css'
 
 const navigation = [
@@ -255,11 +258,15 @@ function TopicCardSection({ id, title, topics, icons, children }) {
 }
 
 function PublicationMeta({ publication }) {
+  if (!publication.category && !publication.medium && !publication.date) return null
+
   return (
     <div className="publication-meta">
-      <span className="tag">{publication.category}</span>
-      <span>{publication.medium}</span>
-      <time dateTime={publication.date}>{dateFormatter.format(new Date(publication.date))}</time>
+      {publication.category && <span className="tag">{publication.category}</span>}
+      {publication.medium && <span>{publication.medium}</span>}
+      {publication.date && (
+        <time dateTime={publication.date}>{dateFormatter.format(new Date(publication.date))}</time>
+      )}
     </div>
   )
 }
@@ -282,7 +289,7 @@ function PublicationCard({ publication, base = '/publicaciones', Heading = 'h3' 
       <PublicationMeta publication={publication} />
       <Heading>{publication.title}</Heading>
       {publication.subtitle && <p className="publication-subtitle">{publication.subtitle}</p>}
-      <p>{publication.summary}</p>
+      {publication.summary && <p>{publication.summary}</p>}
       {publication.sourceHref ? (
         <PublicationSourceLink publication={publication} />
       ) : publication.body?.length > 0 && (
@@ -473,7 +480,8 @@ function LawPage() {
   )
 }
 
-const archivePublications = [...publications].sort((first, second) => {
+const excludedArchiveCategories = ['Poesía', 'Reflexiones']
+const archivePublications = publications.filter(({ category }) => !excludedArchiveCategories.includes(category)).sort((first, second) => {
   const academicFirst = Number(second.category === 'Publicación académica') -
     Number(first.category === 'Publicación académica')
 
@@ -481,53 +489,141 @@ const archivePublications = [...publications].sort((first, second) => {
 })
 
 function PublicationsPage() {
+  const [entries, setEntries] = useState(archivePublications)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    fetchPublishedPublications(controller.signal, { excludedCategories: excludedArchiveCategories }).then((remoteEntries) => {
+      if (controller.signal.aborted || remoteEntries.length === 0) return
+
+      // Preserve the existing editorial entries and their source links on duplicate slugs.
+      const merged = new Map(archivePublications.map((entry) => [entry.slug, entry]))
+      for (const entry of remoteEntries) {
+        if (!merged.has(entry.slug)) merged.set(entry.slug, entry)
+      }
+      setEntries([...merged.values()])
+    }).catch((error) => {
+      if (!controller.signal.aborted) console.warn('No se pudieron cargar las publicaciones de Supabase.', error)
+    })
+
+    return () => controller.abort()
+  }, [])
+
   return (
     <>
       <PageHeading title="Publicaciones">
-        Artículos académicos y jurídicos y columnas de opinión. Cada ficha enlaza al texto
-        en el medio donde se publicó.
+        Artículos académicos y jurídicos y columnas de opinión, con enlaces al texto original
+        cuando están disponibles.
       </PageHeading>
       <div className="shell section section-divider archive-list">
-        <PublicationList entries={archivePublications} Heading="h2" />
+        <PublicationList entries={entries} Heading="h2" />
       </div>
     </>
   )
 }
 
 function ReflectionsPage() {
+  const { status, entries } = useDocumentCatalog('Reflexiones')
+
   return (
     <>
       <PageHeading title="Reflexiones">
         Escribo sobre decisiones públicas que se sienten en la vida diaria. A veces, todo empieza
         con algo tan concreto como poder entrar a un auditorio.
       </PageHeading>
-      {reflections.length > 0 ? (
-        <div className="shell section section-divider archive-list">
-          <PublicationList entries={reflections} base="/reflexiones" Heading="h2" />
-        </div>
-      ) : (
-        <section className="shell section section-divider">
-          <h2>Columnas para seguir leyendo</h2>
-          <PublicationList entries={publications.filter(({ category }) => category === 'Columna')} />
-        </section>
+      {entries.length ? <ReflectionsArchive articles={entries} /> : (
+        <p className="shell section section-divider" role="status">
+          {status === 'loading' && 'Cargando reflexiones…'}
+          {status === 'error' && 'No se pudieron cargar las reflexiones. Vuelve a intentarlo más tarde.'}
+          {status === 'ready' && 'Por ahora no hay reflexiones publicadas.'}
+        </p>
       )}
     </>
   )
 }
 
+function ReflectionPage() {
+  const { slug } = useParams()
+  const article = reflections.find(reflection => reflection.slug === slug)
+
+  if (!article) return <NotFoundPage />
+
+  const formattedDate = article.date && dateFormatter.format(new Date(article.date))
+  return <ReflectionArticle key={slug} article={article} formattedDate={formattedDate} />
+}
+
+function useDocumentCatalog(category) {
+  const [catalog, setCatalog] = useState({ status: 'loading', entries: [] })
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    fetchPublishedPublications(controller.signal, { category, publicationType: 'document' })
+      .then((entries) => {
+        if (!controller.signal.aborted) setCatalog({ status: 'ready', entries })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setCatalog({ status: 'error', entries: [] })
+      })
+
+    return () => controller.abort()
+  }, [category])
+
+  return catalog
+}
+
 function PoetryPage() {
+  const catalog = useDocumentCatalog('Poesía')
+
   return (
     <>
       <PageHeading title="desde.latencia">
         Un espacio de escritura y poesía sobre la memoria, los afectos y lo que guardamos en las
         cosas de todos los días.
       </PageHeading>
-      <section className="shell section section-divider prose">
-        <h2>Poesía y lecturas</h2>
-        <p>Por ahora, puedes encontrar mis poemas en Instagram.</p>
+      <section className="shell section section-divider" aria-labelledby="poetry-catalog-title">
+        <h2 id="poetry-catalog-title">Poesía y lecturas</h2>
+        <p role="status" className={catalog.entries.length ? 'poetry-status-hidden' : undefined}>
+          {catalog.status === 'loading' && 'Cargando publicaciones…'}
+          {catalog.status === 'error' && 'No se pudieron cargar las publicaciones. Puedes visitar mi perfil de Instagram.'}
+          {catalog.status === 'ready' && (catalog.entries.length
+            ? 'Publicaciones cargadas.'
+            : 'Por ahora, puedes encontrar mis poemas en Instagram.')}
+        </p>
+        {catalog.entries.length > 0 && (
+          <ul className="poetry-documents" role="list">
+            {catalog.entries.map((entry) => (
+              <li className="poetry-document" key={entry.slug}>
+                <span className="poetry-document-icon" aria-hidden="true"><LuFileText /></span>
+                <div>
+                  <h3>{entry.title}</h3>
+                  <p className="publication-meta">
+                    <span className="poetry-document-category">{entry.category}</span>
+                    {entry.date && <time dateTime={entry.date}>{dateFormatter.format(new Date(entry.date))}</time>}
+                  </p>
+                  {entry.summary && <p className="poetry-document-summary">{entry.summary}</p>}
+                </div>
+                <a
+                  className="text-action poetry-document-link"
+                  href={`/api/literatura/${encodeURIComponent(entry.slug)}/pdf`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Ver PDF de ${entry.title} (abre en una pestaña nueva)`}
+                >
+                  Ver PDF <FiArrowUpRight aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <LiteraryInstagramLink className="text-action literary-instagram-action">
           Seguir @desde.latencia en Instagram
         </LiteraryInstagramLink>
+        <div className="literary-contact">
+          <h3>Contacto literario</h3>
+          <a className="text-action" href={`mailto:${poetryEmail}`}>{poetryEmail}</a>
+        </div>
       </section>
     </>
   )
@@ -658,7 +754,7 @@ function App() {
         <Route path="/publicaciones" element={<PublicationsPage />} />
         <Route path="/publicaciones/:slug" element={<ArticlePage />} />
         <Route path="/reflexiones" element={<ReflectionsPage />} />
-        <Route path="/reflexiones/:slug" element={<ArticlePage entries={reflections} base="/reflexiones" label="Reflexiones" />} />
+        <Route path="/reflexiones/:slug" element={<ReflectionPage />} />
         <Route path="/poesia" element={<PoetryPage />} />
         <Route path="/contacto" element={<ContactPage />} />
         <Route path="/medios" element={<MediaPage />} />

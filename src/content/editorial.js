@@ -49,7 +49,5 @@ export const publications = [
 
 export const selectedPublications = [publications[2], publications[1], publications[0]]
 
-export const reflections = []
-
 export const reflectionsIntro =
   'Este espacio reunirá reflexiones personales sobre derecho, gestión pública, ciudadanía e inclusión.'
