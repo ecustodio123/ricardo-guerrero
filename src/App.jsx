@@ -13,7 +13,7 @@ import {
 import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import monogramIvory from './assets/brand/rgc-monogram-ivory.svg?no-inline'
 import monogramNavy from './assets/brand/rgc-monogram-navy.svg?no-inline'
-import portrait from './assets/profile-ricardo.jpg'
+import portrait from './assets/profile-ricardo.jpeg'
 import reflections from 'virtual:published-reflections'
 import { publications, reflectionsIntro, selectedPublications } from './content/editorial.js'
 import { email, instagram, legalFocus, linkedin, name, poetryEmail, whatsapp, workThemes } from './content/profile.js'

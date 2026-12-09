@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import reflections from 'virtual:published-reflections'
 import App from './App.jsx'
-import portrait from './assets/profile-ricardo.jpg'
+import portrait from './assets/profile-ricardo.jpeg'
 import { metaAttribute, pageSeo, seoPaths, siteUrl, structuredData } from './content/seo.js'
 import { fetchPublishedPublications } from './content/supabase-publications.js'
 
