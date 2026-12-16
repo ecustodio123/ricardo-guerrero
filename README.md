@@ -23,7 +23,9 @@ Configura `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` y `VITE_STORE_ID`
 
 ## Literatura, Reflexiones y PDF
 
-`/poesia` y `/reflexiones` consultan los registros de tipo `document` con estado `published` del sitio configurado. Cada página filtra por su categoría, `Poesía` o `Reflexiones`. Al abrir un PDF, las rutas `/api/literatura/<slug>/pdf` y `/api/reflexiones/<slug>/pdf` verifican que la ficha sea visible públicamente y corresponda a su categoría. La función firma el archivo adjunto del bucket privado `publication-files` durante 60 segundos.
+`/poesia` y `/reflexiones` consultan los registros de tipo `document` con estado `published` del sitio configurado. Cada página filtra por su categoría, `Poesía` o `Reflexiones`. Las poesías se abren en `/poesia/<slug>`. La ruta anterior `/api/literatura/<slug>/pdf` redirige a esa dirección con un 302. Las reflexiones conservan `/api/reflexiones/<slug>/pdf`.
+
+En cada solicitud, la función comprueba la visibilidad pública, la tienda 19, el tipo y la categoría antes de acceder al bucket privado `publication-files`. Usa una firma de 60 segundos solo en el servidor y transmite el PDF con `inline` y `no-store`. Cada solicitud de rango también pasa por la función. Para sustituir un PDF y conservar el enlace, mantén el slug de la publicación.
 
 En local, agrega `SUPABASE_SECRET_KEY` a `.env` con la clave secreta del mismo proyecto de Supabase y reinicia `npm run dev` o `npm run preview`. Vite ejecuta la misma lógica de apertura que Cloudflare y mantiene la clave en el servidor. Mantén `SUPABASE_SECRET_KEY` sin el prefijo `VITE_`.
 

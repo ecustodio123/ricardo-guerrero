@@ -522,20 +522,67 @@ function mergeArchive(remoteEntries) {
   return [...merged.values()]
 }
 
-function PublicationsPage({ initialEntries = [] }) {
-  const [entries, setEntries] = useState(() => mergeArchive(initialEntries))
+const archiveQuery = { excludedCategories: excludedArchiveCategories }
+const reflectionsQuery = { category: 'Reflexiones', publicationType: 'document' }
+const poetryQuery = { category: 'Poesía', publicationType: 'document' }
+
+function usePublicationCatalog(query, initialEntries) {
+  const [catalog, setCatalog] = useState({ status: 'pending', entries: initialEntries ?? [] })
 
   useEffect(() => {
     const controller = new AbortController()
+    // Reserve missing documents immediately. Delay only the background refresh indicator.
+    const timer = setTimeout(() => {
+      setCatalog(current => ({ ...current, status: 'loading' }))
+    }, query.publicationType && !initialEntries?.length ? 0 : 200)
 
-    fetchPublishedPublications(controller.signal, { excludedCategories: excludedArchiveCategories }).then((remoteEntries) => {
-      if (!controller.signal.aborted) setEntries(mergeArchive(remoteEntries))
-    }).catch((error) => {
-      if (!controller.signal.aborted) console.warn('No se pudieron cargar las publicaciones de Supabase.', error)
-    })
+    fetchPublishedPublications(controller.signal, query)
+      .then(entries => {
+        if (!controller.signal.aborted) setCatalog({ status: 'ready', entries })
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setCatalog(current => ({ ...current, status: 'error' }))
+      })
+      .finally(() => clearTimeout(timer))
 
-    return () => controller.abort()
-  }, [])
+    return () => {
+      clearTimeout(timer)
+      controller.abort()
+    }
+  }, [query, initialEntries])
+
+  return catalog
+}
+
+function CatalogProgress({ status, children }) {
+  if (status !== 'loading') return null
+  return (
+    <div className="shell catalog-progress" role="status">
+      <span className="visually-hidden">{children}</span>
+    </div>
+  )
+}
+
+function PoetrySkeleton() {
+  return (
+    <ul className="poetry-documents" aria-hidden="true">
+      {[0, 1, 2].map(index => (
+        <li className="poetry-document skeleton" key={index}>
+          <span className="poetry-document-icon"><LuFileText /></span>
+          <div className="skeleton-copy">
+            <div className="skeleton-line skeleton-title" />
+            <div className="skeleton-line skeleton-meta" />
+            <div className="skeleton-line" />
+          </div>
+          <div className="poetry-document-link"><div className="skeleton-line skeleton-action" /></div>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function PublicationsPage({ initialEntries }) {
+  const { status, entries } = usePublicationCatalog(archiveQuery, initialEntries)
 
   return (
     <>
@@ -543,15 +590,16 @@ function PublicationsPage({ initialEntries = [] }) {
         Artículos académicos y jurídicos y columnas de opinión, con enlaces al texto original
         cuando están disponibles.
       </PageHeading>
+      <CatalogProgress status={status}>Cargando publicaciones…</CatalogProgress>
       <div className="shell section section-divider archive-list">
-        <PublicationList entries={entries} Heading="h2" />
+        <PublicationList entries={mergeArchive(entries)} Heading="h2" />
       </div>
     </>
   )
 }
 
 function ReflectionsPage({ initialEntries }) {
-  const { status, entries } = useDocumentCatalog('Reflexiones', initialEntries)
+  const { status, entries } = usePublicationCatalog(reflectionsQuery, initialEntries)
 
   return (
     <>
@@ -559,12 +607,12 @@ function ReflectionsPage({ initialEntries }) {
         Escribo sobre decisiones públicas que se sienten en la vida diaria. A veces, todo empieza
         con algo tan concreto como poder entrar a un auditorio.
       </PageHeading>
-      {(entries.length > 0 || reflections.length > 0) && (
-        <ReflectionsArchive articles={entries} webArticles={reflections} />
+      <CatalogProgress status={status}>Cargando reflexiones…</CatalogProgress>
+      {(entries.length > 0 || reflections.length > 0 || status === 'loading') && (
+        <ReflectionsArchive articles={entries} webArticles={reflections} loading={status === 'loading' && !entries.length} />
       )}
-      {!entries.length && !reflections.length && (
+      {!entries.length && !reflections.length && (status === 'ready' || status === 'error') && (
         <p className="shell section section-divider" role="status">
-          {status === 'loading' && 'Cargando reflexiones…'}
           {status === 'error' && 'No se pudieron cargar las reflexiones. Vuelve a intentarlo más tarde.'}
           {status === 'ready' && 'Por ahora no hay reflexiones publicadas.'}
         </p>
@@ -583,30 +631,8 @@ function ReflectionPage() {
   return <ReflectionArticle key={slug} article={article} formattedDate={formattedDate} />
 }
 
-function useDocumentCatalog(category, initialEntries) {
-  const [catalog, setCatalog] = useState(() => initialEntries
-    ? { status: 'ready', entries: initialEntries }
-    : { status: 'loading', entries: [] })
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    fetchPublishedPublications(controller.signal, { category, publicationType: 'document' })
-      .then((entries) => {
-        if (!controller.signal.aborted) setCatalog({ status: 'ready', entries })
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setCatalog(current => current.entries.length ? current : { status: 'error', entries: [] })
-      })
-
-    return () => controller.abort()
-  }, [category])
-
-  return catalog
-}
-
 function PoetryPage({ initialEntries }) {
-  const catalog = useDocumentCatalog('Poesía', initialEntries)
+  const catalog = usePublicationCatalog(poetryQuery, initialEntries)
 
   return (
     <>
@@ -614,11 +640,12 @@ function PoetryPage({ initialEntries }) {
         Un espacio de escritura y poesía sobre la memoria, los afectos y lo que guardamos en las
         cosas de todos los días.
       </PageHeading>
+      <CatalogProgress status={catalog.status}>Cargando poesías…</CatalogProgress>
       <section className="shell section section-divider" aria-labelledby="poetry-catalog-title">
         <h2 id="poetry-catalog-title">Poesía y lecturas</h2>
-        <p role="status" className={catalog.entries.length ? 'poetry-status-hidden' : undefined}>
-          {catalog.status === 'loading' && 'Cargando publicaciones…'}
-          {catalog.status === 'error' && 'No se pudieron cargar las publicaciones. Puedes visitar mi perfil de Instagram.'}
+        {catalog.status === 'loading' && !catalog.entries.length && <PoetrySkeleton />}
+        <p role="status" className={catalog.entries.length ? 'visually-hidden' : undefined}>
+          {catalog.status === 'error' && !catalog.entries.length && 'No se pudieron cargar las publicaciones. Puedes visitar mi perfil de Instagram.'}
           {catalog.status === 'ready' && (catalog.entries.length
             ? 'Publicaciones cargadas.'
             : 'Por ahora, puedes encontrar mis poemas en Instagram.')}
@@ -638,7 +665,7 @@ function PoetryPage({ initialEntries }) {
                 </div>
                 <a
                   className="text-action poetry-document-link"
-                  href={`/api/literatura/${encodeURIComponent(entry.slug)}/pdf`}
+                  href={`/poesia/${encodeURIComponent(entry.slug)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Ver PDF de ${entry.title} (abre en una pestaña nueva)`}

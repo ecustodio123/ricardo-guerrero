@@ -12,7 +12,7 @@ function Categories({ categories }) {
   )
 }
 
-export function ReflectionsArchive({ articles, webArticles }) {
+export function ReflectionsArchive({ articles, webArticles, loading }) {
   const availablePdfs = new Set(articles.map(({ slug }) => slug))
   const entries = [
     ...articles.map(article => ({ article, web: webArticles.find(({ publicationSlug }) => publicationSlug === article.slug) })),
@@ -52,6 +52,23 @@ export function ReflectionsArchive({ articles, webArticles }) {
             </div>
           </div>
         </article>
+      ))}
+      {loading && Array.from({ length: entries.length ? 1 : 2 }, (_, index) => (
+        <div className="reflection-card skeleton" aria-hidden="true" key={index}>
+          <div className="reflection-cover">
+            <div className="skeleton-line skeleton-meta" />
+            <div className="skeleton-line skeleton-title" />
+            <div className="skeleton-line skeleton-title" />
+            <div className="skeleton-line" />
+          </div>
+          <div className="reflection-card-content">
+            <div className="skeleton-line skeleton-title" />
+            <div className="skeleton-line skeleton-title" />
+            <div className="skeleton-line" />
+            <div className="skeleton-line skeleton-meta" />
+            <div className="skeleton-line skeleton-action" />
+          </div>
+        </div>
       ))}
     </div>
   )

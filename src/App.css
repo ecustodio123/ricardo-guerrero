@@ -171,6 +171,64 @@ main:focus-visible { outline-offset: -2px; }
   overflow-wrap: anywhere;
 }
 
+.catalog-progress {
+  position: relative;
+  height: 0;
+}
+
+.catalog-progress::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent 25%, var(--color-champagne) 45%, var(--color-navy) 50%, var(--color-champagne) 55%, transparent 75%) center / 200% 100%;
+}
+
+.skeleton-copy { display: grid; gap: 14px; padding-block: 6px; }
+.skeleton .poetry-document-icon { color: var(--color-line); }
+.skeleton-line {
+  width: min(92%, 34rem);
+  height: .75rem;
+  border-radius: 5px;
+  background: currentColor;
+  opacity: .1;
+}
+
+.skeleton-title { width: min(72%, 20rem); height: 1.45rem; opacity: .16; }
+.skeleton-meta { width: min(50%, 9rem); height: .95rem; }
+.skeleton-action { width: 5rem; height: 1rem; opacity: .16; }
+.skeleton:nth-child(even) .skeleton-copy .skeleton-title { width: min(56%, 15rem); }
+.skeleton:nth-child(even) .skeleton-copy > :last-child { width: 66%; }
+@media (min-width: 768px) {
+  .reflection-list:has(.skeleton) .reflection-card {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+.skeleton .reflection-cover { align-content: center; min-height: clamp(200px, 26vw, 340px); }
+.skeleton .reflection-cover .skeleton-title { height: 2.2rem; }
+.skeleton .reflection-card-content { gap: 20px; }
+.skeleton .skeleton-title + .skeleton-title { width: 48%; }
+.skeleton .reflection-card-content .skeleton-action { margin-top: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-progress::before { animation: catalog-sweep 1.8s ease-in-out infinite alternate; }
+  .skeleton-line { animation: skeleton-pulse 1.25s ease-in-out infinite alternate; }
+}
+
+@keyframes catalog-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes skeleton-pulse {
+  to { opacity: .055; }
+}
+
 .poetry-documents {
   margin: 24px 0 16px;
   padding: 0;
@@ -180,7 +238,7 @@ main:focus-visible { outline-offset: -2px; }
   background: color-mix(in srgb, var(--color-ivory) 70%, white);
 }
 
-.poetry-status-hidden {
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
